@@ -1,0 +1,18 @@
+{
+  "name": "publishable-units",
+  "version": "0.1.0",
+  "description": "Plans how many papers a research project can honestly support, at any stage from an idea to complete results: a verified literature map, a publication plan with claim-to-evidence tables and a paper-count verdict, an independent critique, then a work folder of task cards for each approved paper, kept current as results arrive. In a PaperOrchestra repo it also writes ready papers' inputs for the writer. Under construction: the proposal-stage and review workflows are not written yet.",
+  "author": {
+    "name": "Azeez Akinyemi"
+  },
+  "homepage": "https://github.com/Azeezakinyemi999/claude-plugins",
+  "repository": "https://github.com/Azeezakinyemi999/claude-plugins",
+  "license": "MIT",
+  "keywords": [
+    "research-planning",
+    "publications",
+    "literature-review",
+    "academic-writing",
+    "paperorchestra"
+  ]
+}

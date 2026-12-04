@@ -10,6 +10,7 @@ building more skills like them.
 | [idea-to-market](plugins/idea-to-market/) | Evaluate an idea with four due-diligence checks and a one-page decision memo, then plan commercialization (MVP, customer validation, go-to-market, operational readiness) only after the team approves. |
 | [learning-strategy](plugins/learning-strategy/skills/learning-strategy/SKILL.md) | Tutors you through learning any topic with ten study strategies (ELI5, 80/20, mind map, schematic, first principles, Socratic questioning, Feynman technique, visual study guide, quiz me, sticky notes), one at a time or as a ten-step sequence that ends in spaced review. |
 | [research-plots](plugins/research-plots/skills/research-plots/SKILL.md) | House style for every data figure: white background, black text, thick black frame and lines, large fonts, a few colour-blind-safe Okabe-Ito colours that keep one meaning across a project, labels next to the data instead of legends, real data only, and PDF plus 600 dpi PNG at final print size. |
+| [publishable-units](plugins/publishable-units/skills/publishable-units/SKILL.md) | Plans how many papers a research project can honestly support, at any stage from an idea to complete results: a verified literature map, a publication plan with claim-to-evidence tables and a paper-count verdict, an independent critique, then a work folder of task cards for each approved paper, kept current as results arrive. |
 
 ## Install
 
@@ -38,6 +39,10 @@ claude plugin install idea-to-market@research-tools
 
 ```bash
 claude plugin install learning-strategy@research-tools
+```
+
+```bash
+claude plugin install publishable-units@research-tools
 ```
 
 Inside a `claude` session the same commands are `/plugin marketplace add …`
@@ -165,6 +170,37 @@ uses, and the skill pauses after every step.
 **Spaced review.** Its helper, `scripts/sticky_notes.py` (standard library
 only), schedules each note 1 → 3 → 7 → 14 → 30 → 60 days out, sends a missed
 note back to tomorrow, and keeps answers hidden until you've answered.
+
+## publishable-units
+
+Run `/publishable-units:publishable-units <project>`, or just ask: *"how many
+papers can I get from this project?"*, *"are these results enough for a
+paper?"*, *"what does this paper still need?"*
+
+**Plans papers before any writing starts.** Point it at a research project's
+code, results and notes, or at only an idea or a proposal. It asks the
+project's stage (idea, proposal, pilot, partial or complete) and follows the
+workflow for that stage.
+
+- It builds an inventory tied to files, infers the field and venues, and maps
+  the closest published work. Every citation is checked in Semantic Scholar or
+  OpenAlex, and labelled with what was actually read.
+- It writes a publication plan: candidate papers with the gap each fills, the
+  core claim, a claim-to-evidence table, missing work, venue, main rejection
+  risk and an honest paper-count verdict. An independent critic then checks
+  the plan.
+- After you approve papers, it builds a work folder per paper, with a task
+  card for each missing calculation (where, how, what it must produce), and
+  updates it as results arrive.
+
+**Where it runs.** Any git repo. In a PaperOrchestra repo it also writes each
+ready paper's inputs for the writer; it never starts the paid writing run.
+Its helper `scripts/verify_refs.py` needs only the standard library outside
+PaperOrchestra.
+
+**What it never does without your yes:** run your code, change your results,
+or replace an earlier plan. Version 0.x: the proposal-stage and review
+workflows are still being written.
 
 ## Update
 
