@@ -12,6 +12,8 @@ building more skills like them.
 | [research-plots](plugins/research-plots/skills/research-plots/SKILL.md) | House style for every data figure: white background, black text, thick black frame and lines, large fonts, a few colour-blind-safe Okabe-Ito colours that keep one meaning across a project, labels next to the data instead of legends, real data only, and PDF plus 600 dpi PNG at final print size. |
 | [publishable-units](plugins/publishable-units/skills/publishable-units/SKILL.md) | Plans how many papers a research project can honestly support, at any stage from an idea to complete results: a verified literature map, a publication plan with claim-to-evidence tables and a paper-count verdict, an independent critique, then a work folder of task cards for each approved paper, kept current as results arrive. |
 | [claude-seo](https://github.com/Azeezakinyemi999/claude-seo) | SEO analysis by AgriciDaniel (MIT license), listed here from a fork: 29 sub-skills and 20 sub-agents for technical SEO, content quality, schema, Core Web Vitals, local SEO, backlinks, AI search and Google APIs. It installs PreToolUse hooks that run Python; some optional extensions need API keys. |
+| [sciwrite](https://github.com/Azeezakinyemi999/sciwrite) | Reviews scientific and engineering manuscripts for writing quality, following Kristin Sainani's Writing in the Sciences method. By Lorena A. Barba (text CC-BY-4.0, code BSD-3-Clause), listed here from a fork. |
+| [open-design](https://github.com/nexu-io/open-design) | OpenDesign by nexu-io (Apache-2.0): connects Claude Code over MCP to the local-first OpenDesign app (design skills, DESIGN.md systems, projects, files, previews). Needs the `od` daemon installed and on PATH; pinned to an upstream commit. |
 
 ## Install
 
@@ -48,6 +50,14 @@ claude plugin install publishable-units@research-tools
 
 ```bash
 claude plugin install claude-seo@research-tools
+```
+
+```bash
+claude plugin install sciwrite@research-tools
+```
+
+```bash
+claude plugin install open-design@research-tools
 ```
 
 Inside a `claude` session the same commands are `/plugin marketplace add …`

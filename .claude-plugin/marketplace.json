@@ -132,6 +132,50 @@
         "local-seo",
         "ai-search"
       ]
+    },
+    {
+      "name": "sciwrite",
+      "source": {
+        "source": "github",
+        "repo": "Azeezakinyemi999/sciwrite"
+      },
+      "description": "Reviews scientific and engineering manuscripts for writing quality, following Kristin Sainani's Writing in the Sciences method. By Lorena A. Barba (text CC-BY-4.0, code BSD-3-Clause), listed here from a fork.",
+      "author": {
+        "name": "Lorena A. Barba",
+        "url": "https://github.com/labarba"
+      },
+      "homepage": "https://github.com/labarba/sciwrite",
+      "license": "CC-BY-4.0 AND BSD-3-Clause",
+      "category": "writing",
+      "keywords": [
+        "scientific-writing",
+        "manuscript",
+        "editing"
+      ]
+    },
+    {
+      "name": "open-design",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/nexu-io/open-design.git",
+        "path": "plugins/open-design",
+        "ref": "main",
+        "sha": "7a50edc86d8bfc64dd702b3ebf33b438c4c22ac5"
+      },
+      "description": "OpenDesign by nexu-io (Apache-2.0): connects Claude Code over MCP to the local-first OpenDesign app, giving access to its design skills, DESIGN.md systems, projects, files and previews. Needs the OpenDesign `od` daemon installed and on PATH. Pinned to an upstream commit.",
+      "author": {
+        "name": "nexu-io",
+        "url": "https://github.com/nexu-io"
+      },
+      "homepage": "https://github.com/nexu-io/open-design",
+      "license": "Apache-2.0",
+      "category": "design",
+      "keywords": [
+        "design",
+        "mcp",
+        "prototypes",
+        "design-systems"
+      ]
     }
   ]
 }
