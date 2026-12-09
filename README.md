@@ -11,6 +11,7 @@ building more skills like them.
 | [learning-strategy](plugins/learning-strategy/skills/learning-strategy/SKILL.md) | Tutors you through learning any topic with ten study strategies (ELI5, 80/20, mind map, schematic, first principles, Socratic questioning, Feynman technique, visual study guide, quiz me, sticky notes), one at a time or as a ten-step sequence that ends in spaced review. |
 | [research-plots](plugins/research-plots/skills/research-plots/SKILL.md) | House style for every data figure: white background, black text, thick black frame and lines, large fonts, a few colour-blind-safe Okabe-Ito colours that keep one meaning across a project, labels next to the data instead of legends, real data only, and PDF plus 600 dpi PNG at final print size. |
 | [publishable-units](plugins/publishable-units/skills/publishable-units/SKILL.md) | Plans how many papers a research project can honestly support, at any stage from an idea to complete results: a verified literature map, a publication plan with claim-to-evidence tables and a paper-count verdict, an independent critique, then a work folder of task cards for each approved paper, kept current as results arrive. |
+| [claude-seo](https://github.com/Azeezakinyemi999/claude-seo) | SEO analysis by AgriciDaniel (MIT license), listed here from a fork: 29 sub-skills and 20 sub-agents for technical SEO, content quality, schema, Core Web Vitals, local SEO, backlinks, AI search and Google APIs. It installs PreToolUse hooks that run Python; some optional extensions need API keys. |
 
 ## Install
 
@@ -43,6 +44,10 @@ claude plugin install learning-strategy@research-tools
 
 ```bash
 claude plugin install publishable-units@research-tools
+```
+
+```bash
+claude plugin install claude-seo@research-tools
 ```
 
 Inside a `claude` session the same commands are `/plugin marketplace add …`

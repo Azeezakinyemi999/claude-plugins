@@ -109,6 +109,29 @@
         "academic-writing",
         "paperorchestra"
       ]
+    },
+    {
+      "name": "claude-seo",
+      "source": {
+        "source": "github",
+        "repo": "Azeezakinyemi999/claude-seo"
+      },
+      "description": "SEO analysis for Claude Code by AgriciDaniel (MIT license), listed here from a fork: 29 sub-skills and 20 sub-agents for technical SEO, content quality and E-E-A-T, schema, sitemaps, Core Web Vitals, local SEO, backlinks, AI search (GEO), e-commerce, hreflang and Google APIs, with PDF, HTML and Excel reports. It installs PreToolUse hooks that run Python, and some optional extensions need API keys.",
+      "author": {
+        "name": "AgriciDaniel",
+        "url": "https://github.com/AgriciDaniel"
+      },
+      "homepage": "https://github.com/AgriciDaniel/claude-seo",
+      "license": "MIT",
+      "category": "marketing",
+      "keywords": [
+        "seo",
+        "technical-seo",
+        "schema-markup",
+        "core-web-vitals",
+        "local-seo",
+        "ai-search"
+      ]
     }
   ]
 }
