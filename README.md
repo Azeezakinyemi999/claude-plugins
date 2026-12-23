@@ -14,6 +14,7 @@ building more skills like them.
 | [claude-seo](https://github.com/Azeezakinyemi999/claude-seo) | SEO analysis by AgriciDaniel (MIT license), listed here from a fork: 29 sub-skills and 20 sub-agents for technical SEO, content quality, schema, Core Web Vitals, local SEO, backlinks, AI search and Google APIs. It installs PreToolUse hooks that run Python; some optional extensions need API keys. |
 | [sciwrite](https://github.com/Azeezakinyemi999/sciwrite) | Reviews scientific and engineering manuscripts for writing quality, following Kristin Sainani's Writing in the Sciences method. By Lorena A. Barba (text CC-BY-4.0, code BSD-3-Clause), listed here from a fork. |
 | [open-design](https://github.com/nexu-io/open-design) | OpenDesign by nexu-io (Apache-2.0): connects Claude Code over MCP to the local-first OpenDesign app (design skills, DESIGN.md systems, projects, files, previews). Needs the `od` daemon installed and on PATH; pinned to an upstream commit. |
+| [gradvault-video-production](plugins/gradvault-video-production/skills/gradvault-video-production/SKILL.md) | Turns one file or a folder of TheGradVault teaching material (transcripts, PDFs, Word documents, slides, notes) into accurate, conversational concept-explainer scripts in the creator's own teaching voice, or takes a script they already approved, then makes presenter-led videos with their own HeyGen avatar and voice, with captions, for one video or a folder batch. |
 
 ## Install
 

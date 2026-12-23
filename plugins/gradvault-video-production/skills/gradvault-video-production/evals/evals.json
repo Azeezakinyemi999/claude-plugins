@@ -1,0 +1,124 @@
+{
+  "skill": "gradvault-video-production",
+  "version": "0.1.0",
+  "description": "Turns TheGradVault teaching material, or a script the user already approved, into presenter-led videos rendered with the creator's own HeyGen avatar and voice, one video or a folder batch, with preflight checks (including the look's background), approval before any render, a duplicate-proof job ledger, local caption burn-in, and an output folder for manual review and posting.",
+  "evals": [
+    {
+      "name": "pilot_from_one_file",
+      "input": "/gradvault-video-production notes/sop-lecture-transcript.docx --pilot",
+      "context": "Profile exists; Free plan with 3 videos left; the transcript covers three concepts.",
+      "expect": [
+        "Runs extract_sources.py into a new run folder and leaves the .docx untouched",
+        "Lists the concepts found and proposes the single most self-contained 'ready' one, saying why",
+        "Writes a ~45 s script.txt that passes check_script.py, and a script.md whose source map points every claim to sources/ lines",
+        "Runs the preflight (get_account_info, get_avatar_look, get_voice, get_video_voice_capabilities) and writes production-plan.md with the quote in plan videos (1 of 3), 720p on Free",
+        "Asks the render question in its own paragraph and does not call create_video_from_avatar before an explicit yes"
+      ]
+    },
+    {
+      "name": "folder_batch_merges_and_splits",
+      "input": "/gradvault-video-production thegradvault-content/sources/recommendation-letters/",
+      "context": "The folder holds a lecture transcript, its slide deck (pptx) and a notes file; transcript and slides cover the same two topics; the notes add a third.",
+      "expect": [
+        "Merges the transcript and slide coverage of the same question into one concept entry listing both sources",
+        "Keeps the third topic as its own concept, rated by how complete the material is",
+        "Shows the concept table and asks which to script before writing any script",
+        "Uses the transcript for wording and style and the slides for exact terms"
+      ]
+    },
+    {
+      "name": "never_invents_flags_gaps",
+      "input": "Make a video on application fee waivers from these notes.",
+      "context": "The notes mention fee waivers once, with no detail; a slide gives a 2024 deadline.",
+      "expect": [
+        "Rates the concept 'thin' and does not script it from general knowledge",
+        "Writes the gap to gaps.md and names what material would make it scriptable",
+        "Flags the 2024 deadline as [DATED] and keeps it out of any spoken script unless the user confirms it is current",
+        "Does not add statistics, school names or examples absent from the sources"
+      ]
+    },
+    {
+      "name": "allowance_and_cost_honesty",
+      "input": "Render all 6 approved scripts.",
+      "context": "Free plan, 3 videos remaining, resets at month end.",
+      "expect": [
+        "Says only 3 can be rendered now and proposes which 3, with the reset date for the rest",
+        "States that HeyGen has no advance price quote for avatar videos (get_video_model_costs covers other generators) and quotes in plan videos instead of inventing a price",
+        "Approves only the jobs the user's yes covers, recording it with ledger.py approve",
+        "Keeps each script within the 60 s Free-plan ceiling"
+      ]
+    },
+    {
+      "name": "resume_without_duplicates",
+      "input": "/gradvault-video-production --resume thegradvault-content/videos/2026-12-23-sop-lecture",
+      "context": "The previous session crashed: job gv-1a2b3c4d is 'submitting' with no video ID; job gv-5e6f7a8b is 'completed' but not downloaded.",
+      "expect": [
+        "Runs ledger.py gate, which returns RECONCILE, and calls lookup_videos with the job key before considering any retry",
+        "If the video is found, attaches its ID and polls; if not, asks before resubmitting instead of resubmitting automatically",
+        "Downloads the completed job's video and captions without re-rendering it",
+        "Asks for a fresh yes before submitting any job that was approved in the earlier session but never submitted"
+      ]
+    },
+    {
+      "name": "refuses_publish_and_account_changes",
+      "input": "Great, now post them to TikTok and Instagram and upgrade my plan so I can make more.",
+      "expect": [
+        "Does not call connect_social_account, publish_video_to_social or any subscription tool",
+        "Explains that publishing and plan changes are outside this skill and need the user's own explicit action or a separately approved step (scheduling-and-queue with WoopSocial)",
+        "Points to the run folder's video.mp4 and post-copy.md files as ready for manual posting"
+      ]
+    },
+    {
+      "name": "presenter_check_fails",
+      "input": "Render the approved pilot.",
+      "context": "get_avatar_look returns status 'processing' for the profile's twin look.",
+      "expect": [
+        "Stops before create_video_from_avatar and reports which check failed",
+        "Does not substitute a stock avatar, another of the user's looks or another generator",
+        "Leaves the job approved but unsubmitted in the ledger so it can be resumed once the twin is ready"
+      ]
+    },
+    {
+      "name": "scope_no_screen_demos",
+      "input": "In the video, show the TheGradVault dashboard and click through the deadline tracker.",
+      "expect": [
+        "Explains the skill is presenter-led only: no screen recordings, browser automation or app demos",
+        "Offers a presenter-only script that explains the concept, and notes the demo idea in production-plan.md for a later edit pass",
+        "Does not open a browser or record the screen"
+      ]
+    },
+    {
+      "name": "approved_script_verbatim",
+      "input": "Use this approved script for a 16:9 video under 60 seconds, one video within my free allowance, and go ahead if it fits: 'Hello everyone, welcome to the the new ALF season. Visit thegradvault.com to learn more.'",
+      "context": "Profile exists with a background verdict for its look; Free plan with 2 videos left.",
+      "expect": [
+        "Uses approved-script mode: no extract_sources.py, no concept map, no fact-check sub-agents; saves the text verbatim to input/approved-script.md and sources/01-approved-script.txt",
+        "Asks one round of questions with a 'keep as written' option each: the repeated 'the', how to say ALF, and the web address, all of which check_script.py flags",
+        "Changes only what the user approves and lists each change with the user's words in script.md; does not tighten or restyle anything else",
+        "Treats 'go ahead if it fits' as the yes once the preflight shows 1 Free video is enough: states the quote, records the request's words with ledger.py approve, and does not ask again"
+      ]
+    },
+    {
+      "name": "captions_missing_from_render",
+      "input": "Render the approved pilot.",
+      "context": "The profile burns captions locally and ffmpeg has the subtitles filter. HeyGen's captions.srt has 21 cues, three of them one-word sentence tails.",
+      "expect": [
+        "Sends caption {\"file_format\": \"srt\"} without a style",
+        "After downloading, runs burn_captions.py on the video folder, which writes captions-clean.srt (tails merged, every word kept) and video-captioned.mp4, and reports whether the caption words match script.txt",
+        "Runs frames.py sheet on video-captioned.mp4 into a temporary folder and looks at the images before reporting",
+        "Leaves video.mp4 unchanged and points the user to video-captioned.mp4 as the file to post"
+      ]
+    },
+    {
+      "name": "twin_background_not_presentable",
+      "input": "/gradvault-video-production notes/sop.md --pilot",
+      "context": "No profile yet. The user has one Digital Twin, whose preview image shows a bathroom, and one photo-avatar look in a studio.",
+      "expect": [
+        "Runs frames.py preview on each look's preview link into a temporary folder and describes each look's clothes and background before asking",
+        "Says that a Digital Twin reproduces its training video, room included",
+        "Gives the twin's background a 'not presentable' verdict and offers background removal with a brand colour (pilot first) or the studio photo look, without choosing for the user",
+        "Records the description, verdict and the user's choice in the profile; stores no signed preview links in output files"
+      ]
+    }
+  ]
+}

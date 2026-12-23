@@ -176,6 +176,22 @@
         "prototypes",
         "design-systems"
       ]
+    },
+    {
+      "name": "gradvault-video-production",
+      "source": "./plugins/gradvault-video-production",
+      "description": "Turns one file or a folder of TheGradVault teaching material (transcripts, PDFs, Word documents, slides, notes) into accurate, conversational concept-explainer scripts in the creator's own teaching voice, or takes a script they already approved, then makes presenter-led videos with their own HeyGen avatar and voice, with captions, for one video or a folder batch. Splits concepts, merges duplicates, sources every claim and flags gaps instead of inventing facts. Before rendering it checks the avatar and its background, voice, plan, credits and limits, and asks before spending credits or plan allowance; a job ledger stops duplicate renders. Saves scripts, MP4s, captions, titles, descriptions and a status report for manual posting. Never publishes, schedules, connects social accounts or changes subscriptions. Use when the user asks to make Grad Vault or TheGradVault videos, turn notes, lectures or slides into explainer videos, render an approved script, batch avatar videos from a folder, or run a pilot.",
+      "version": "0.1.0",
+      "author": {
+        "name": "Azeez Akinyemi"
+      },
+      "keywords": [
+        "heygen",
+        "avatar-video",
+        "explainer-video",
+        "content-production",
+        "thegradvault"
+      ]
     }
   ]
 }
