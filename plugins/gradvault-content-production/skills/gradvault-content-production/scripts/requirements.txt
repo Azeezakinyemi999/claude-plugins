@@ -1,0 +1,10 @@
+# Python packages for gv.py, installed by `gv.py doctor --setup` into a private
+# virtual environment (never into the system Python). Exact pins: a change here
+# is a reviewed change, and doctor re-installs when this file's hash changes.
+python-docx==1.2.0
+python-pptx==1.0.2
+reportlab==5.2.0
+jsonschema==4.26.0
+pillow==13.0.0
+pypdf==7.4.2
+pytest==9.2.0

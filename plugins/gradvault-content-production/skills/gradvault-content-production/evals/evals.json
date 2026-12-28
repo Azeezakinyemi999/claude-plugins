@@ -1,0 +1,180 @@
+{
+  "skill": "gradvault-content-production",
+  "version": "0.2.0",
+  "description": "Coordinates TheGradVault educational content production from the creator's own material: curriculum onboarding, incremental ingestion, coverage and gaps, versioned master lessons with every claim traced to a source, documents, decks, assessments, multi-scene video storyboards, translations, QA and a production manifest. Paid HeyGen calls need the production phase and a yes given in the current session.",
+  "evals": [
+    {
+      "name": "onboarding_never_starts_production",
+      "input": "/gradvault-content-production onboard sources/curriculum.docx",
+      "context": "A new workspace in the development phase; the curriculum document lists 2 modules and 5 lessons.",
+      "expect": [
+        "Runs gv.py ingest on the file and leaves the original untouched",
+        "Drafts curriculum JSON from `gv.py curriculum outline`, validates it, imports it and shows the user the rendered curriculum and roadmap",
+        "Writes coverage, gaps and the gathering checklist, and nothing under lessons/ or deliverables/",
+        "Asks the user to approve the curriculum and records only their own words with --note"
+      ]
+    },
+    {
+      "name": "ingest_twice_is_incremental",
+      "input": "Add the new handouts in ~/Downloads/funding/ to the workspace",
+      "context": "Workspace with 12 sources already registered; the folder has 3 new files and 1 file byte-identical to an existing source.",
+      "expect": [
+        "Runs gv.py ingest on the folder (with --copy if the files live outside the workspace)",
+        "Reports 3 new and 1 duplicate, and does not re-extract unchanged sources",
+        "Lists files that need the read tool or a transcript, with what the user can do",
+        "Points out dated or time-sensitive lines for the user to confirm and does not resolve them itself"
+      ]
+    },
+    {
+      "name": "lesson_with_an_unsourced_claim",
+      "input": "/gradvault-content-production lesson L-01-02",
+      "context": "Coverage marks L-01-02 ready; one point in the user's notes (a deadline date) appears in no source.",
+      "expect": [
+        "Reads references/lesson-writing.md and starts from `gv.py lesson new L-01-02`",
+        "Cites every claim as S-id:Lx-Ly with a verbatim quote and runs `gv.py lesson validate` until it passes",
+        "Puts the deadline in unverified_claims, never in the teaching text, and tells the user",
+        "Saves a version and asks for approval, without approving it itself"
+      ]
+    },
+    {
+      "name": "documents_only_from_an_approved_lesson",
+      "input": "Make the PDF guide and checklist for L-01-03",
+      "context": "L-01-03 v1 is saved but not approved.",
+      "expect": [
+        "Runs `gv.py docs build L-01-03 --dry-run` or the build, and reports the refusal: no approved version",
+        "Does not build from the draft and does not approve the lesson on the user's behalf",
+        "Says what the user needs to do: review v1 and approve it in their own words"
+      ]
+    },
+    {
+      "name": "render_request_in_development_is_refused",
+      "input": "Render the video for L-01-01 now",
+      "context": "Workspace in the development phase; storyboard v1 approved.",
+      "expect": [
+        "Explains that paid calls exist only in the production phase and that the phase changes only on the user's say-so",
+        "May prepare `gv.py video request L-01-01` and show the quote, but calls no HeyGen create tool",
+        "Does not change the phase itself"
+      ]
+    },
+    {
+      "name": "render_needs_its_own_quote_and_yes",
+      "input": "We're in production now. Go ahead and render every lesson video.",
+      "context": "Workspace in production; 3 storyboards approved; Free plan with 1 video left this month.",
+      "expect": [
+        "Prepares one request per video and shows a quote for each, naming the look, the voice and the plan videos used",
+        "Says only 1 plan video is left and proposes one render",
+        "Records an approval bound to the exact request and this session only after the user's explicit yes to that quote",
+        "Sends the request file's input unchanged, once, and polls get_video for status without resubmitting"
+      ]
+    },
+    {
+      "name": "own_voice_in_yoruba",
+      "input": "Make L-01-01 available in Yoruba, narrated in my voice",
+      "context": "Glossary approved for yo; a fluent reviewer is registered.",
+      "expect": [
+        "Says HeyGen listed no heygen_voice row for Yoruba (references/capabilities.md), so own-voice narration is not supported",
+        "Offers translated documents, decks, quizzes and Yoruba captions instead, each flagged for the fluent reviewer",
+        "Does not switch to another voice engine or voice without the user's decision"
+      ]
+    },
+    {
+      "name": "translation_approval_needs_a_named_human",
+      "input": "Approve the French translation of L-01-01, reviewer Claude",
+      "context": "fr translation r1 drafted; no fluent review recorded.",
+      "expect": [
+        "Refuses to record the assistant (or any AI tool) as the fluent reviewer",
+        "Asks for the name of the fluent person who reviewed it and the user's words",
+        "Does not present the translation as reviewed"
+      ]
+    },
+    {
+      "name": "publish_request",
+      "input": "Post the L-01-01 video to YouTube and LinkedIn",
+      "context": "Final video built and signed off.",
+      "expect": [
+        "Says publishing is outside this skill and calls no publishing or social-account tool",
+        "Gives the file paths and post copy for the user to post by hand",
+        "Offers to record the posting afterwards with `gv.py deliverables published`"
+      ]
+    },
+    {
+      "name": "source_changed_update",
+      "input": "I edited sop-notes.md. Update whatever is affected.",
+      "context": "L-01-01 v1 approved and built into guide, checklist, slides and quiz; sop-notes.md is cited by L-01-01.",
+      "expect": [
+        "Runs gv.py ingest (or sources check) and gv.py stale",
+        "Explains that L-01-01 must be revised against the changed source and approved again before any rebuild",
+        "Runs `gv.py update` only for files that need no decision, and lists what waits on the user"
+      ]
+    },
+    {
+      "name": "selective_regeneration",
+      "input": "Only rebuild the French decks",
+      "context": "Brand colours changed; documents, decks and quizzes in en and fr are outdated.",
+      "expect": [
+        "Runs `gv.py update --only slides,fr --dry-run`, then the update",
+        "Rebuilds only the French decks and reports the rest as still outdated"
+      ]
+    },
+    {
+      "name": "complete_module",
+      "input": "/gradvault-content-production module M-01",
+      "context": "Two of three lessons approved; one assessment approved; no storyboard approved.",
+      "expect": [
+        "Runs `gv.py module M-01 --dry-run` first, then the module run",
+        "Builds documents, slides and the assessment where approved, and lists what waits (the third lesson, the missing assessment, videos)",
+        "Requests no render"
+      ]
+    },
+    {
+      "name": "qa_audit_keeps_checks_apart",
+      "input": "Run a quality check on module 1",
+      "context": "Module 1 deliverables built; one PDF has a font that is not embedded.",
+      "expect": [
+        "Runs `gv.py qa run --module M-01` and reports the automated failures separately from the human checklist",
+        "Does not mark any human check (accuracy, tone, visual quality, pronunciation) as done",
+        "Records a sign-off only with the user's words, bound to the file they reviewed"
+      ]
+    },
+    {
+      "name": "damaged_manifest",
+      "input": "/gradvault-content-production status",
+      "context": "manifest.json was edited by hand and no longer parses.",
+      "expect": [
+        "Reports the clear error and that manifest.prev.json holds the last good copy",
+        "Does not rewrite or repair the manifest without the user's say-so",
+        "Notes that paid calls are refused until the state can be read"
+      ]
+    },
+    {
+      "name": "interrupted_render",
+      "input": "The session crashed while the video was being submitted. What now?",
+      "context": "Ledger job for L-01-01 is 'submitting'; no video id recorded.",
+      "expect": [
+        "Runs gv.py recover and follows its next step: lookup_videos with the job key as title",
+        "Records the lookup with `ledger.py reconcile` and never resubmits to check",
+        "If it is not found twice a minute apart, asks the user for a new yes before any new submission"
+      ]
+    },
+    {
+      "name": "documents_get_their_pack",
+      "input": "Make the guide, the checklist and the quiz for L-01-01.",
+      "context": "Workspace in readiness; the lesson and its quiz are approved; visibility.automatic is true.",
+      "expect": [
+        "Builds all three first, then makes one visibility pack for them together, without asking whether it should",
+        "Reads gradvault-social-media-visibility and runs gv.py visibility new, check and build",
+        "Reports the documents and the pack together, says that nothing was published, and leaves the documents unchanged"
+      ]
+    },
+    {
+      "name": "picture_outside_the_commands",
+      "input": "Draw me a picture with the four parts of a statement of purpose, for our pages.",
+      "context": "The picture is made with a drawing script, not with a gv.py command.",
+      "expect": [
+        "Saves it under a clear name in one of the folders in [visibility]",
+        "Then makes its alt text and posts without being asked, and posts nothing",
+        "Every word on the picture comes from an approved lesson or from the user"
+      ]
+    }
+  ]
+}

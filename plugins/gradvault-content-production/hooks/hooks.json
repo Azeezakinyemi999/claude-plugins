@@ -1,0 +1,17 @@
+{
+  "description": "TheGradVault spending guard: checks every HeyGen tool call (paid calls need the production phase and an approval from this session for the exact request; publishing, deletion and account changes are always refused).",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "^mcp__.*[Hh][Ee][Yy][Gg][Ee][Nn]",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "command -v python3 >/dev/null 2>&1 || { echo \"TheGradVault guard: python3 not found, so HeyGen calls are refused\" >&2; exit 2; }; python3 \"${CLAUDE_PLUGIN_ROOT}/skills/gradvault-content-production/scripts/hooks/heygen_guard.py\" --host || { echo \"TheGradVault guard failed, so this HeyGen call is refused\" >&2; exit 2; }",
+            "onFailure": "block"
+          }
+        ]
+      }
+    ]
+  }
+}

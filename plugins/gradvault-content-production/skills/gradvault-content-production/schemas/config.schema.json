@@ -1,0 +1,142 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gradvault/config.schema.json",
+  "title": "gradvault.toml after defaults are merged",
+  "type": "object",
+  "required": ["schema_version", "workspace", "brand", "audience", "languages", "documents", "slides", "watermark", "assessments", "visibility", "video", "spend"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "phase": {"description": "Not allowed: phase is state, see gv.py phase"},
+    "workspace": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"name": {"type": "string", "minLength": 1}}
+    },
+    "brand": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "name_written": {"type": "string", "minLength": 1},
+        "name_spoken": {"type": "string", "minLength": 1},
+        "organisation": {"type": "string"},
+        "creator": {"type": "string"},
+        "primary": {"type": "string"}, "background": {"type": "string"},
+        "accent": {"type": "string"}, "text": {"type": "string"}, "muted": {"type": "string"},
+        "heading_font": {"type": "string", "minLength": 1},
+        "body_font": {"type": "string", "minLength": 1},
+        "logo": {"type": "string"},
+        "logo_text": {"type": "string"},
+        "footer": {"type": "string"},
+        "ai_disclosure": {"type": "string"}
+      }
+    },
+    "audience": {
+      "type": "object", "additionalProperties": false,
+      "properties": {"default": {"type": "string"}, "reading_level": {"type": "string"}}
+    },
+    "languages": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "default": {"type": "string"},
+        "enabled": {"type": "array", "items": {"type": "string"}, "minItems": 1, "uniqueItems": true},
+        "review_required": {"type": "boolean"},
+        "reviewers": {
+          "type": "object",
+          "description": "per language, the fluent people the user named; when a language has a list, only they can approve its translations",
+          "additionalProperties": {"type": "array", "items": {"type": "string", "minLength": 2}, "uniqueItems": true}
+        }
+      }
+    },
+    "documents": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "page_size": {"enum": ["A4", "Letter"]},
+        "kinds": {"type": "array", "uniqueItems": true,
+                  "items": {"enum": ["guide", "handbook", "checklist", "worksheet", "faq", "reference", "template"]}},
+        "include_sources_appendix": {"type": "boolean"},
+        "pdf_engine": {"enum": ["auto", "reportlab", "libreoffice"]}
+      }
+    },
+    "slides": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "aspect": {"enum": ["16:9", "4:3"]},
+        "max_bullets": {"type": "integer", "minimum": 1, "maximum": 10},
+        "max_words_per_bullet": {"type": "integer", "minimum": 3, "maximum": 40},
+        "speaker_notes": {"type": "boolean"}
+      }
+    },
+    "watermark": {
+      "type": "object", "additionalProperties": false,
+      "description": "where the brand logo goes; it needs brand.logo",
+      "properties": {
+        "documents": {"type": "boolean"},
+        "slides": {"type": "boolean"},
+        "videos": {"type": "boolean"},
+        "not_on": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}},
+        "strength": {"type": "number", "minimum": 0.04, "maximum": 0.3},
+        "video_corner": {"enum": ["top-right", "top-left"]},
+        "video_width": {"type": "number", "minimum": 0.05, "maximum": 0.2},
+        "video_plate": {"type": "string"}
+      }
+    },
+    "assessments": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "kinds": {"type": "array", "uniqueItems": true,
+                  "items": {"enum": ["mcq", "true_false", "short_answer", "scenario", "reflection"]}},
+        "items_per_objective": {"type": "integer", "minimum": 1, "maximum": 10}
+      }
+    },
+    "visibility": {
+      "type": "object", "additionalProperties": false,
+      "description": "what makes people find a finished video, picture or set of documents; nothing is ever published",
+      "properties": {
+        "automatic": {"type": "boolean", "description": "make a pack by itself after every finished item"},
+        "folder": {"type": "string", "description": "where the texts, pictures and a clearly named copy of each finished video go"},
+        "folders": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}, "description": "more folders with finished videos, pictures and documents"},
+        "leave": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 1}, "description": "names never listed and never touched; * stands for anything"},
+        "since": {"type": "string", "description": "a day such as 2027-01-31, or 2027-01-31 18:30: what was finished before it waits until you ask; empty: everything counts"},
+        "name": {"type": "string", "minLength": 7},
+        "networks": {"type": "array", "uniqueItems": true, "items": {"type": "string"}},
+        "website": {"type": "string"},
+        "channel": {"type": "string"},
+        "playlists": {"type": "object", "additionalProperties": {"type": "string"}, "description": "name = address"},
+        "category": {"type": "string", "minLength": 1},
+        "hashtag": {"type": "string"},
+        "tags": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 2}},
+        "highlight": {"type": "string"}
+      }
+    },
+    "video": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "provider": {"enum": ["heygen"]},
+        "avatar_look_id": {"type": "string"},
+        "avatar_type": {"enum": ["", "digital_twin", "photo_avatar", "studio_avatar"]},
+        "motion_reference_look_id": {"type": "string"},
+        "voice_id": {"type": "string"},
+        "voice_engine": {"type": "string"},
+        "voice_model": {"type": "string"},
+        "expressiveness": {"type": "number"},
+        "motion_expressiveness": {"type": "string"},
+        "aspect": {"type": "string"},
+        "resolution": {"type": "string"},
+        "fit": {"enum": ["cover", "contain"]},
+        "captions": {"type": "string"},
+        "composition": {"type": "string"},
+        "presenter": {"enum": ["ends", "throughout"], "description": "when the presenter is seen in new storyboards; each storyboard records its own choice"},
+        "max_seconds": {"type": "integer", "minimum": 5, "maximum": 3600},
+        "speaking_wpm": {"type": "number", "minimum": 60, "maximum": 260},
+        "profile": {"type": "string"}
+      }
+    },
+    "spend": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "plan": {"type": "string"},
+        "max_videos_per_run": {"type": "integer", "minimum": 0, "maximum": 50},
+        "max_paid_calls_per_session": {"type": "integer", "minimum": 0, "maximum": 200}
+      }
+    }
+  }
+}

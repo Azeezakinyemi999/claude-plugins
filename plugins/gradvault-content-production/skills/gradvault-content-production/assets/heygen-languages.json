@@ -1,0 +1,894 @@
+{
+ "_note": "What HeyGen reported to the read-only tools get_video_voice_capabilities and list_video_translation_languages. Capabilities change: re-check with those tools before relying on a row, and update this file (and its checked date) when they differ. Nothing here is a promise of quality: every translation still needs a fluent human reviewer.",
+ "checked": "2026-12-23",
+ "plan_when_checked": "free",
+ "voice_engines": {
+  "_note": "Engines HeyGen lists per language for create_video_from_avatar. heygen_voice is the engine that speaks with the user's own cloned voice (verified for English by two real renders). Whether the cloned voice works with the other engines is unverified.",
+  "heygen_voice": [
+   "ar",
+   "be",
+   "bg",
+   "ca",
+   "cs",
+   "da",
+   "de",
+   "el",
+   "en",
+   "es",
+   "fa",
+   "fi",
+   "fil",
+   "fr",
+   "he",
+   "hi",
+   "hr",
+   "hu",
+   "id",
+   "it",
+   "ja",
+   "ko",
+   "mk",
+   "ms",
+   "nl",
+   "pl",
+   "pt",
+   "ro",
+   "ru",
+   "sk",
+   "sl",
+   "sr",
+   "sv",
+   "ta",
+   "th",
+   "tr",
+   "uk",
+   "vi",
+   "zh"
+  ],
+  "all": {
+   "af": [
+    "elevenlabs",
+    "fish",
+    "starfish"
+   ],
+   "am": [
+    "fish"
+   ],
+   "ar": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "as": [
+    "elevenlabs",
+    "fish"
+   ],
+   "ast": [
+    "elevenlabs"
+   ],
+   "az": [
+    "elevenlabs",
+    "fish"
+   ],
+   "be": [
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "bg": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "bn": [
+    "cartesia",
+    "elevenlabs",
+    "fish"
+   ],
+   "bo": [
+    "fish"
+   ],
+   "br": [
+    "fish"
+   ],
+   "bs": [
+    "elevenlabs",
+    "fish"
+   ],
+   "ca": [
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "ceb": [
+    "elevenlabs"
+   ],
+   "ckb": [
+    "starfish"
+   ],
+   "cs": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "cy": [
+    "elevenlabs",
+    "fish",
+    "starfish"
+   ],
+   "da": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "de": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "el": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "en": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "es": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "et": [
+    "elevenlabs",
+    "fish",
+    "starfish"
+   ],
+   "eu": [
+    "fish",
+    "starfish"
+   ],
+   "fa": [
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "fi": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "fil": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "fo": [
+    "fish"
+   ],
+   "fr": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "ga": [
+    "elevenlabs",
+    "starfish"
+   ],
+   "gl": [
+    "elevenlabs",
+    "fish"
+   ],
+   "gu": [
+    "cartesia",
+    "elevenlabs",
+    "fish"
+   ],
+   "ha": [
+    "elevenlabs"
+   ],
+   "he": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "hi": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "hr": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "ht": [
+    "fish"
+   ],
+   "hu": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "hy": [
+    "elevenlabs",
+    "fish"
+   ],
+   "id": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "is": [
+    "elevenlabs",
+    "fish",
+    "starfish"
+   ],
+   "it": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "iu": [],
+   "ja": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "jv": [
+    "elevenlabs",
+    "fish"
+   ],
+   "ka": [
+    "cartesia",
+    "elevenlabs",
+    "fish"
+   ],
+   "kk": [
+    "elevenlabs",
+    "fish"
+   ],
+   "km": [
+    "fish"
+   ],
+   "kn": [
+    "cartesia",
+    "elevenlabs",
+    "fish"
+   ],
+   "ko": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "ky": [
+    "elevenlabs"
+   ],
+   "la": [
+    "fish"
+   ],
+   "lb": [
+    "elevenlabs"
+   ],
+   "ln": [
+    "elevenlabs"
+   ],
+   "lo": [],
+   "lt": [
+    "elevenlabs",
+    "fish",
+    "starfish"
+   ],
+   "lv": [
+    "elevenlabs",
+    "fish",
+    "starfish"
+   ],
+   "mai": [],
+   "mi": [
+    "elevenlabs",
+    "fish"
+   ],
+   "mk": [
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "ml": [
+    "cartesia",
+    "elevenlabs",
+    "fish"
+   ],
+   "mn": [
+    "elevenlabs",
+    "fish"
+   ],
+   "mr": [
+    "cartesia",
+    "elevenlabs",
+    "fish"
+   ],
+   "ms": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "mt": [
+    "elevenlabs",
+    "starfish"
+   ],
+   "my": [
+    "elevenlabs",
+    "fish"
+   ],
+   "nb": [
+    "cartesia",
+    "elevenlabs",
+    "fish"
+   ],
+   "ne": [
+    "elevenlabs",
+    "fish"
+   ],
+   "nl": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "nn": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "starfish"
+   ],
+   "no": [
+    "cartesia",
+    "elevenlabs",
+    "fish"
+   ],
+   "ny": [
+    "elevenlabs"
+   ],
+   "oc": [
+    "elevenlabs"
+   ],
+   "or": [
+    "cartesia",
+    "elevenlabs",
+    "fish"
+   ],
+   "pa": [
+    "cartesia",
+    "elevenlabs",
+    "fish"
+   ],
+   "pl": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "ps": [
+    "elevenlabs",
+    "fish"
+   ],
+   "pt": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "ro": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "ru": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "sa": [
+    "fish"
+   ],
+   "sd": [
+    "elevenlabs",
+    "fish"
+   ],
+   "si": [
+    "fish"
+   ],
+   "sk": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "sl": [
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "sn": [
+    "fish"
+   ],
+   "so": [
+    "elevenlabs"
+   ],
+   "sq": [
+    "fish",
+    "starfish"
+   ],
+   "sr": [
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "su": [],
+   "sv": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "sw": [
+    "elevenlabs",
+    "fish"
+   ],
+   "ta": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "te": [
+    "cartesia",
+    "elevenlabs",
+    "fish"
+   ],
+   "tg": [
+    "elevenlabs"
+   ],
+   "th": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "tr": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "uk": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "ur": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "starfish"
+   ],
+   "uz": [
+    "elevenlabs",
+    "fish"
+   ],
+   "vi": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "wuu": [],
+   "xh": [
+    "starfish"
+   ],
+   "yi": [
+    "fish",
+    "starfish"
+   ],
+   "yo": [
+    "elevenlabs",
+    "fish"
+   ],
+   "yue": [],
+   "zh": [
+    "cartesia",
+    "elevenlabs",
+    "fish",
+    "heygen_voice",
+    "starfish"
+   ],
+   "zu": [
+    "starfish"
+   ]
+  }
+ },
+ "dubbing": {
+  "_note": "create_video_translation output languages: names as HeyGen spells them. available_on_current_plan was the Free-plan subset on the date checked.",
+  "available_on_current_plan": {
+   "ar": "Arabic",
+   "bg": "Bulgarian",
+   "hr": "Croatian",
+   "cs": "Czech",
+   "da": "Danish",
+   "nl": "Dutch",
+   "en": "English",
+   "fil": "Filipino",
+   "fi": "Finnish",
+   "fr": "French",
+   "de": "German",
+   "el": "Greek",
+   "hi": "Hindi",
+   "id": "Indonesian",
+   "it": "Italian",
+   "ja": "Japanese",
+   "ko": "Korean",
+   "ms": "Malay",
+   "zh": "Mandarin",
+   "pl": "Polish",
+   "pt": "Portuguese",
+   "ro": "Romanian",
+   "ru": "Russian",
+   "sk": "Slovak",
+   "es": "Spanish",
+   "sv": "Swedish",
+   "ta": "Tamil",
+   "tr": "Turkish",
+   "uk": "Ukrainian",
+   "vi": "Vietnamese"
+  },
+  "all_names": [
+   "Afrikaans (South Africa)",
+   "Albanian (Albania)",
+   "Amharic (Ethiopia)",
+   "Arabic",
+   "Arabic (Algeria)",
+   "Arabic (Bahrain)",
+   "Arabic (Egypt)",
+   "Arabic (Iraq)",
+   "Arabic (Jordan)",
+   "Arabic (Kuwait)",
+   "Arabic (Lebanon)",
+   "Arabic (Libya)",
+   "Arabic (Morocco)",
+   "Arabic (Oman)",
+   "Arabic (Qatar)",
+   "Arabic (Saudi Arabia)",
+   "Arabic (Syria)",
+   "Arabic (Tunisia)",
+   "Arabic (United Arab Emirates)",
+   "Arabic (World)",
+   "Arabic (Yemen)",
+   "Armenian (Armenia)",
+   "Azerbaijani (Latin, Azerbaijan)",
+   "Bangla (Bangladesh)",
+   "Basque",
+   "Belarusian (Belarus)",
+   "Bengali (India)",
+   "Bosnian (Bosnia and Herzegovina)",
+   "Bulgarian",
+   "Bulgarian (Bulgaria)",
+   "Burmese (Myanmar)",
+   "Catalan",
+   "Chinese (Cantonese, Traditional)",
+   "Chinese (Jilu Mandarin, Simplified)",
+   "Chinese (Mandarin, Simplified)",
+   "Chinese (Northeastern Mandarin, Simplified)",
+   "Chinese (Southwestern Mandarin, Simplified)",
+   "Chinese (Taiwanese Mandarin, Traditional)",
+   "Chinese (Wu, Simplified)",
+   "Chinese (Zhongyuan Mandarin Henan, Simplified)",
+   "Chinese (Zhongyuan Mandarin Shaanxi, Simplified)",
+   "Croatian",
+   "Croatian (Croatia)",
+   "Czech",
+   "Czech (Czechia)",
+   "Danish",
+   "Danish (Denmark)",
+   "Dutch",
+   "Dutch (Belgium)",
+   "Dutch (Netherlands)",
+   "English",
+   "English (Australia)",
+   "English (Canada)",
+   "English (Hong Kong SAR)",
+   "English (India)",
+   "English (Ireland)",
+   "English (Kenya)",
+   "English (New Zealand)",
+   "English (Nigeria)",
+   "English (Philippines)",
+   "English (Singapore)",
+   "English (South Africa)",
+   "English (Tanzania)",
+   "English (UK)",
+   "English (United States)",
+   "Estonian (Estonia)",
+   "Filipino",
+   "Filipino (Cebuano)",
+   "Filipino (Philippines)",
+   "Finnish",
+   "Finnish (Finland)",
+   "French",
+   "French (Belgium)",
+   "French (Canada)",
+   "French (France)",
+   "French (Switzerland)",
+   "Galician",
+   "Georgian (Georgia)",
+   "German",
+   "German (Austria)",
+   "German (Germany)",
+   "German (Switzerland)",
+   "Greek",
+   "Greek (Greece)",
+   "Gujarati (India)",
+   "Haitian Creole (Haiti)",
+   "Hebrew (Israel)",
+   "Hindi",
+   "Hindi (India)",
+   "Hungarian (Hungary)",
+   "Icelandic (Iceland)",
+   "Indonesian",
+   "Indonesian (Indonesia)",
+   "Irish (Ireland)",
+   "Italian",
+   "Italian (Italy)",
+   "Japanese",
+   "Japanese (Japan)",
+   "Javanese (Latin, Indonesia)",
+   "Kannada (India)",
+   "Kazakh (Kazakhstan)",
+   "Khmer (Cambodia)",
+   "Korean",
+   "Korean (Korea)",
+   "Lao (Laos)",
+   "Latvian (Latvia)",
+   "Lithuanian (Lithuania)",
+   "Luxembourgish (Luxembourg)",
+   "Macedonian (North Macedonia)",
+   "Maithili (India)",
+   "Malay",
+   "Malay (Malaysia)",
+   "Malayalam (India)",
+   "Maltese (Malta)",
+   "Mandarin",
+   "Marathi (India)",
+   "Mongolian (Mongolia)",
+   "Nepali (Nepal)",
+   "Norwegian Bokmål (Norway)",
+   "Norwegian Nynorsk (Norway)",
+   "Odia (India)",
+   "Pashto (Afghanistan)",
+   "Persian (Iran)",
+   "Polish",
+   "Polish (Poland)",
+   "Portuguese",
+   "Portuguese (Brazil)",
+   "Portuguese (Portugal)",
+   "Punjabi (India)",
+   "Romanian",
+   "Romanian (Romania)",
+   "Russian",
+   "Russian (Russia)",
+   "Serbian (Latin, Serbia)",
+   "Sindhi (India)",
+   "Sinhala (Sri Lanka)",
+   "Slovak",
+   "Slovak (Slovakia)",
+   "Slovenian (Slovenia)",
+   "Somali (Somalia)",
+   "Spanish",
+   "Spanish (Argentina)",
+   "Spanish (Bolivia)",
+   "Spanish (Chile)",
+   "Spanish (Colombia)",
+   "Spanish (Costa Rica)",
+   "Spanish (Cuba)",
+   "Spanish (Dominican Republic)",
+   "Spanish (Ecuador)",
+   "Spanish (El Salvador)",
+   "Spanish (Equatorial Guinea)",
+   "Spanish (Guatemala)",
+   "Spanish (Honduras)",
+   "Spanish (Latin America)",
+   "Spanish (Mexico)",
+   "Spanish (Nicaragua)",
+   "Spanish (Panama)",
+   "Spanish (Paraguay)",
+   "Spanish (Peru)",
+   "Spanish (Puerto Rico)",
+   "Spanish (Spain)",
+   "Spanish (United States)",
+   "Spanish (Uruguay)",
+   "Spanish (Venezuela)",
+   "Sundanese (Indonesia)",
+   "Swahili (Kenya)",
+   "Swahili (Tanzania)",
+   "Swedish",
+   "Swedish (Sweden)",
+   "Tamil",
+   "Tamil (India)",
+   "Tamil (Malaysia)",
+   "Tamil (Singapore)",
+   "Tamil (Sri Lanka)",
+   "Telugu (India)",
+   "Thai (Thailand)",
+   "Turkish",
+   "Turkish (Türkiye)",
+   "Ukrainian",
+   "Ukrainian (Ukraine)",
+   "Urdu (India)",
+   "Urdu (Pakistan)",
+   "Uzbek (Latin, Uzbekistan)",
+   "Vietnamese",
+   "Vietnamese (Vietnam)",
+   "Welsh (United Kingdom)",
+   "Zulu (South Africa)"
+  ],
+  "name_languages": {
+   "_note": "The language code each dubbing name belongs to (ISO 639), so a dub is only made into the language asked for. by_name overrides by_base for names whose base name covers more than one language.",
+   "by_name": {
+    "Chinese (Cantonese, Traditional)": "yue",
+    "Chinese (Wu, Simplified)": "wuu",
+    "Filipino (Cebuano)": "ceb"
+   },
+   "by_base": {
+    "Afrikaans": "af",
+    "Albanian": "sq",
+    "Amharic": "am",
+    "Arabic": "ar",
+    "Armenian": "hy",
+    "Azerbaijani": "az",
+    "Bangla": "bn",
+    "Basque": "eu",
+    "Belarusian": "be",
+    "Bengali": "bn",
+    "Bosnian": "bs",
+    "Bulgarian": "bg",
+    "Burmese": "my",
+    "Catalan": "ca",
+    "Chinese": "zh",
+    "Croatian": "hr",
+    "Czech": "cs",
+    "Danish": "da",
+    "Dutch": "nl",
+    "English": "en",
+    "Estonian": "et",
+    "Filipino": "fil",
+    "Finnish": "fi",
+    "French": "fr",
+    "Galician": "gl",
+    "Georgian": "ka",
+    "German": "de",
+    "Greek": "el",
+    "Gujarati": "gu",
+    "Haitian Creole": "ht",
+    "Hebrew": "he",
+    "Hindi": "hi",
+    "Hungarian": "hu",
+    "Icelandic": "is",
+    "Indonesian": "id",
+    "Irish": "ga",
+    "Italian": "it",
+    "Japanese": "ja",
+    "Javanese": "jv",
+    "Kannada": "kn",
+    "Kazakh": "kk",
+    "Khmer": "km",
+    "Korean": "ko",
+    "Lao": "lo",
+    "Latvian": "lv",
+    "Lithuanian": "lt",
+    "Luxembourgish": "lb",
+    "Macedonian": "mk",
+    "Maithili": "mai",
+    "Malay": "ms",
+    "Malayalam": "ml",
+    "Maltese": "mt",
+    "Mandarin": "zh",
+    "Marathi": "mr",
+    "Mongolian": "mn",
+    "Nepali": "ne",
+    "Norwegian Bokmål": "nb",
+    "Norwegian Nynorsk": "nn",
+    "Odia": "or",
+    "Pashto": "ps",
+    "Persian": "fa",
+    "Polish": "pl",
+    "Portuguese": "pt",
+    "Punjabi": "pa",
+    "Romanian": "ro",
+    "Russian": "ru",
+    "Serbian": "sr",
+    "Sindhi": "sd",
+    "Sinhala": "si",
+    "Slovak": "sk",
+    "Slovenian": "sl",
+    "Somali": "so",
+    "Spanish": "es",
+    "Sundanese": "su",
+    "Swahili": "sw",
+    "Swedish": "sv",
+    "Tamil": "ta",
+    "Telugu": "te",
+    "Thai": "th",
+    "Turkish": "tr",
+    "Ukrainian": "uk",
+    "Urdu": "ur",
+    "Uzbek": "uz",
+    "Vietnamese": "vi",
+    "Welsh": "cy",
+    "Zulu": "zu"
+   }
+  }
+ }
+}

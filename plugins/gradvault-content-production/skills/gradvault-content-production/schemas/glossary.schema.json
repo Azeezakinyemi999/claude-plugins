@@ -1,0 +1,42 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gradvault/glossary.schema.json",
+  "title": "TheGradVault terminology glossary (glossary/terminology.json)",
+  "description": "Shared terms and their translations. Translations written here are proposals; a translation counts as approved only once `gv.py glossary approve` has recorded a named fluent reviewer's approval of that exact wording.",
+  "type": "object",
+  "required": ["schema_version", "source_language", "do_not_translate", "terms"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {"const": 1},
+    "source_language": {"type": "string", "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"},
+    "do_not_translate": {
+      "type": "array", "items": {"type": "string", "minLength": 2},
+      "description": "brand, product and programme names kept exactly as written in every language"
+    },
+    "terms": {
+      "type": "array",
+      "items": {
+        "type": "object", "required": ["id", "term", "translations"], "additionalProperties": false,
+        "properties": {
+          "id": {"type": "string", "pattern": "^T[0-9]{3,4}$"},
+          "term": {"type": "string", "minLength": 2, "maxLength": 80},
+          "note": {"type": "string", "description": "meaning in this curriculum, usage, what to avoid"},
+          "lessons": {"type": "array", "items": {"type": "string", "pattern": "^L-[0-9]{2}-[0-9]{2}$"}},
+          "translations": {
+            "type": "object",
+            "propertyNames": {"pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"},
+            "additionalProperties": {
+              "type": "object", "required": ["text"], "additionalProperties": false,
+              "properties": {
+                "text": {"type": "string", "minLength": 1, "maxLength": 120},
+                "variants": {"type": "array", "items": {"type": "string", "minLength": 1},
+                             "description": "accepted inflections (plural, gender, case) of the same translation"},
+                "note": {"type": "string"}
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "tool": "create_video_from_avatar",
+  "input": {
+    "avatarId": "LOOK_TWIN",
+    "voiceId": "VOICE_OWN",
+    "script": "Hello, everyone. This is a synthetic script for the golden test.",
+    "voiceSettings": {"engine_settings": {"engine_type": "heygen_voice", "model": "heygen-voice-1", "expressiveness": 0.5}},
+    "caption": {"file_format": "srt", "style": "default"},
+    "aspectRatio": "16:9",
+    "resolution": "720p",
+    "fit": "contain",
+    "removeBackground": true,
+    "background": {"type": "color", "value": "#f7f4f0"},
+    "motionExpressiveness": "default",
+    "title": "gv-8e7bc21f TheGradVault Version 2 intro"
+  }
+}

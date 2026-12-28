@@ -1,0 +1,121 @@
+# TheGradVault content production: workspace settings.
+#
+# `gv.py init <folder>` copies this file to <folder>/gradvault.toml. Edit it
+# freely: it holds preferences only. The workflow phase, approvals and
+# versions are kept in .gradvault/ and change only through gv.py commands,
+# so nothing in this file can authorise spending.
+#
+# Leave a value out to use the default shown here.
+
+schema_version = 1
+
+[workspace]
+name = "TheGradVault"
+
+[brand]
+name_written = "TheGradVault"      # how the brand is written in documents
+name_spoken = "The Grad Vault"     # how narration says it
+organisation = ""
+creator = ""                       # the person presenting, e.g. for the AI disclosure
+primary = "#203d63"                # headings, title bars
+background = "#f7f4f0"             # slide and video card background
+accent = "#f7ecd8"                 # callouts, table headers
+text = "#1f2328"
+muted = "#5b6470"
+heading_font = "Helvetica"         # must be installed where documents are opened
+body_font = "Helvetica"
+logo = ""                          # PNG with a clear background, path relative to this file; empty for none
+logo_text = ""                     # what a screen reader says about it, e.g. "Example Forum logo"
+footer = "TheGradVault"
+ai_disclosure = ""                 # e.g. "Presented by an AI avatar of <creator>, made with HeyGen."
+
+[audience]
+default = "Prospective and current graduate students"
+reading_level = "plain English"
+
+[languages]
+default = "en"
+enabled = ["en"]                   # e.g. ["en", "fr", "es"]
+review_required = true             # cannot be turned off
+
+# Optional, per language: the fluent people who may approve translations.
+# When a language is listed, only these names are accepted as --reviewer.
+# Only the user adds a name here.
+[languages.reviewers]
+# fr = ["Amina Bello"]
+
+[documents]
+page_size = "A4"                   # A4 | Letter
+kinds = ["guide", "handbook", "checklist", "worksheet", "faq", "reference", "template"]
+include_sources_appendix = true
+pdf_engine = "auto"                # auto: reportlab for Western European text, else LibreOffice (DOCX -> PDF)
+
+[slides]
+aspect = "16:9"                    # 16:9 | 4:3
+max_bullets = 5
+max_words_per_bullet = 12
+speaker_notes = true
+
+# The logo on everything the skill makes (it needs brand.logo above): pale,
+# behind the text of every page and slide; small, in a corner of every video.
+[watermark]
+documents = true
+slides = true
+videos = true
+not_on = ["template"]              # kinds without a logo: files students send on under their own name
+strength = 0.13                    # how strong the pale logo is, 0.04 to 0.3
+video_corner = "top-right"         # top-right | top-left; the captions are at the bottom
+video_width = 0.092                # its width as a share of the frame's longer side
+video_plate = "#fafbfd"            # the light plate under it, so it reads on any picture; empty for none
+
+[assessments]
+kinds = ["mcq", "true_false", "short_answer", "scenario", "reflection"]
+items_per_objective = 2
+
+# What makes people find a finished video, picture or set of documents: title,
+# picture, description, tags, and a post for each page below. The skill
+# prepares it by itself when something is finished. It never publishes.
+[visibility]
+automatic = true                   # false: only when you ask for it
+folder = "Ready to post"           # finished videos and pictures go here under a clear name, with their texts
+folders = []                       # more folders with finished things, e.g. ["Finished pictures", "Finished documents"]
+leave = []                         # names never listed and never touched, e.g. ["Lesson 11*"]
+since = ""                         # a day, e.g. "2027-01-31", or "2027-01-31 18:30": what was finished before it waits until you ask
+name = "Lesson {module}-{number} - {title}"   # how a finished item is named; also {lesson}
+networks = ["youtube", "instagram", "tiktok", "linkedin", "pinterest"]   # also: community, facebook, x, threads,
+                                   # whatsapp, reddit, bluesky. Name only pages you have
+website = ""                       # where posts and descriptions lead, e.g. "https://www.example.org"
+channel = ""                       # your YouTube channel
+category = "Education"
+hashtag = ""                       # your own one, last in every list; empty: made from brand.name_written
+tags = []                          # added to every video's tags; empty: the brand's name, written and spoken
+highlight = "#ffc233"              # the colour of the strongest words on a thumbnail
+
+[visibility.playlists]             # name = address; a pack picks one by its name
+# "Learning Hub" = "https://www.youtube.com/playlist?list=..."
+
+[video]
+provider = "heygen"
+avatar_look_id = ""                # your own look, confirmed in a session; never a stock avatar
+avatar_type = ""                   # digital_twin | photo_avatar, as HeyGen reports it
+motion_reference_look_id = ""      # optional engine reference look
+voice_id = ""                      # your own voice
+voice_engine = "heygen_voice"
+voice_model = "heygen-voice-1"
+expressiveness = 0.5
+motion_expressiveness = "default"
+aspect = "16:9"                    # 16:9 | 9:16 | 1:1 | 4:5
+resolution = "720p"                # 720p on HeyGen Free; 1080p needs a paid plan
+fit = "cover"
+captions = "local"                 # local: burned in with ffmpeg | provider: HeyGen's own
+composition = "local"              # local: layouts put together with ffmpeg | native: HeyGen studio scenes
+presenter = "ends"                 # when you are on screen in new videos: ends (the beginning and the end, your voice
+                                   # carries the middle; a fraction of the credits) | throughout
+max_seconds = 60
+speaking_wpm = 144                 # measured from your own renders
+profile = ""                       # optional path to the video skill's profile, checked for agreement
+
+[spend]
+plan = "free"
+max_videos_per_run = 1             # the most paid renders one approval round may cover
+max_paid_calls_per_session = 3     # the guard refuses more paid calls than this in one session

@@ -192,6 +192,24 @@
         "content-production",
         "thegradvault"
       ]
+    },
+    {
+      "name": "gradvault-content-production",
+      "source": "./plugins/gradvault-content-production",
+      "description": "Coordinates TheGradVault educational content production from the creator's own material. It onboards a curriculum, ingests sources and maps them to topics, tracks coverage and gaps, builds approved, versioned master lessons with every claim traced to a source, and produces Word and PDF guides, worksheets and checklists, PowerPoint decks, assessments, multi-scene video storyboards and translations from them. Everything finished gets its title, thumbnail, description and posts by itself. A manifest with hashes finds outdated files, and paid HeyGen actions need an approval given in the current session. Never publishes, schedules or changes subscriptions. Use when the user asks to onboard a curriculum, add or inventory resources, check coverage or gaps, plan production, write a master lesson, make guides, handbooks, worksheets, slides, quizzes, pictures for posts or a whole module, translate lessons, run quality checks, update outdated resources, get content found, or check TheGradVault production status.",
+      "version": "0.2.0",
+      "author": {
+        "name": "Azeez Akinyemi"
+      },
+      "keywords": [
+        "thegradvault",
+        "education",
+        "curriculum",
+        "content-production",
+        "heygen",
+        "docx",
+        "pptx"
+      ]
     }
   ]
 }
