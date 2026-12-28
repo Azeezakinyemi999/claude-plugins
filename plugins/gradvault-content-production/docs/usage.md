@@ -302,6 +302,35 @@ A picture you make yourself: save it under a clear name in one of these
 folders. To turn the step off, set `automatic = false`; then it only
 answers when you ask.
 
+**Folders to post from.** Name the pages you post on, and every finished
+video also gets a folder on each of them: upright clips with captions, slides
+to swipe, a question, covers and texts. Open a post's folder, upload what is
+in it, and paste the text. `START HERE.txt` has the order.
+
+```toml
+[visibility.social]
+folder = "Social media"
+first_week = "2027-02-01"           # the Monday of the first lesson; "" for no dates
+others = "The other videos"         # their heading in START HERE.txt
+
+[visibility.social.pages]
+instagram = "Instagram"             # page = the name of its folder
+linkedin = "LinkedIn page"
+```
+
+```bash
+$GV social list                                 # which videos have their folders
+$GV social new D-L-01-02-video-en-mp4           # the plan, with everything already known
+$GV social scenes D-L-01-02-video-en-mp4        # what is said and shown when
+$GV social check D-L-01-02-video-en-mp4
+$GV social build D-L-01-02-video-en-mp4 --pictures   # only the pictures, for a first look
+$GV social build D-L-01-02-video-en-mp4         # clips, pictures and texts, in their folders
+$GV social start                                # writes START HERE.txt again
+```
+
+Older videos get their folders when you ask. A text you changed in a folder is
+never replaced: the build stops and names it.
+
 ## Status and recovery
 
 ```bash

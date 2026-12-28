@@ -41,10 +41,11 @@ scripts/gv.py → gvlib/commands/  one CLI, one command group per area
         │
 gvlib/ (domain)                  registry, curriculum, coverage, lesson, assess, storyboard,
         │                        translation, glossary, documents, slides, video, visibility,
-        │                        ops, qa
+        │                        social, ops, qa
         │
 gvlib/ (renderers)               docx_render, pdf_render, pptx_render, diagrams, compose (ffmpeg),
-        │                        visual (thumbnails, pictures for posts)
+        │                        visual (thumbnails, pictures for posts), upright (clips),
+        │                        swipe (slides to swipe, questions)
         │
 gvlib/ (state and safety)        manifest, jsonio, config, approvals, gate, policy, ledger_gate
         │
@@ -78,9 +79,11 @@ A private folder outside any public repository, created with `gv.py init`.
   deliverables/<L-id>/<lang>/    built files; module handbooks under deliverables/<M-id>/
   videos/<L-id>-sN[-lang]/       render runs (the video skill's run folders and ledgers)
   recordings/                    the creator's own screen recordings (never generated)
-  visibility/                    one pack for each finished item: search words, titles, texts, posts
+  visibility/                    one pack for each finished item: search words, titles, texts, posts;
+                                 social/ holds the plan of each video's folders to post from
   Ready to post/                 finished videos and pictures under clear names, with their texts
                                  (visibility.folder; another name is fine)
+  Social media/                  folders to post from: page, topic, post (visibility.social.folder)
   reports/                       inventory, coverage, gaps, plan, previews, qa, video frames
 ```
 
@@ -218,6 +221,17 @@ out) and writes the texts; `visual.py` draws the pictures with Pillow, and
 in a temporary folder first. Then nothing a person changed or put there is
 replaced. None of these files can reach the internet, and a test keeps it
 that way.
+
+`social.py` fills the folders to post from. A plan for each video
+(`schemas/social.schema.json`) holds every word, the parts to cut and what
+each slide shows, and is checked with the same rules as a pack. `upright.py`
+cuts the clips with ffmpeg: it takes a part of the wide picture, the
+presenter's own clip and the captions, and lays them out anew for a phone,
+between the places an app covers with its buttons. `swipe.py` draws the
+slides and questions with Pillow. Each file's hash is kept in
+`visibility/social/<item>.files.json`, so a file the user changed is known,
+and one that is no longer needed goes away. A clip is cut again only when its
+part of the plan, the video or the brand changed.
 
 ## Multilingual design
 

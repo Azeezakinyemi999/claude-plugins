@@ -113,8 +113,9 @@ Everything is in the folder this SKILL.md is in (`<skill>` below).
   presenter videos; this skill plans, storyboards and composes them.
 - The visibility skill `gradvault-social-media-visibility` (same plugin,
   [its SKILL.md](../gradvault-social-media-visibility/SKILL.md)) makes the
-  title, thumbnail, texts and posts for everything that is finished. It runs
-  by itself, as the last step of the modes below.
+  title, thumbnail, texts and posts for everything that is finished, and for
+  a video the folders to post from. It runs by itself, as the last step of
+  the modes below.
 
 ## Setup (once per machine, once per workspace)
 
@@ -168,7 +169,7 @@ live HeyGen call. Say which applies when you report a result.
 | Updating resources | [operations](workflows/operations.md#update) | `sources check`, `ingest`, `stale` | video only | V |
 | Quality-control audit | [qa](workflows/qa.md) | `qa run`, `preview` | no | V |
 | Picture for a post | [pictures](workflows/pictures.md) | `lesson show`, `visibility due` | no | V (one trial) |
-| Visibility (by itself, after every finished item) | [its own skill](../gradvault-social-media-visibility/SKILL.md) | `visibility due/new/check/build` | no | V |
+| Visibility (by itself, after every finished item) | [its own skill](../gradvault-social-media-visibility/SKILL.md) | `visibility due/new/check/build`, `social new/check/build` | no | V |
 | Status | (none) | `status`, `phase show`, `lesson list` | no | V |
 
 Onboarding, ingestion and analysis never start production: they write only
@@ -188,7 +189,9 @@ and follow it. Don't ask whether the user wants it.
   that no command made: save it under a clear name in a folder of
   `[visibility]`, then it is listed too.
 - **Once for each item:** one pack for a video, one for a picture or a set,
-  and one for all documents of a lesson, after the last of them is built.
+  and one for all documents of a lesson, after the last of them is built. A
+  wide video's folders to post from follow its pack, when
+  `[visibility.social.pages]` names pages.
 - **Not yet:** a review cut, a file that failed its checks, a lesson whose
   other files are still being built. **Not at all:** answer keys, reports,
   previews, what the user doesn't want (`gv.py visibility skip`), and

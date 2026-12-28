@@ -1,7 +1,28 @@
 # Changelog
 
-## Unreleased (2026-12-25 to 2026-12-27)
+## Unreleased (2026-12-25 to 2026-12-28)
 
+- **Folders to post from.** Name your pages in `[visibility.social.pages]`,
+  and every finished wide video gets a folder on each of them, with one
+  folder for each post: upright clips with captions and a cover, slides to
+  swipe (a PDF for LinkedIn), a story, a poll or quiz, the full video, and the
+  text to paste. `START HERE.txt` has the order. Everything comes from one
+  plan for each video, checked against what is said in it. Nothing is posted.
+  New: `gv.py social`, `references/social-folders.md` in the visibility skill.
+  The user asked for this on 2026-12-27.
+- New in the visibility skill: what each page asks for when content was made
+  with AI (`references/accounts.md`), with the sources.
+- Corrected while the first 26 videos were made: a clip that began with a
+  drawn card lost all captions after it, without a message; a name such as
+  "School A" could be split between two captions or two lines; a card could
+  lie on the presenter's hat on a cover; on a slide, the tail of a very
+  large "y" came too close to the line below it; a note named the presenter
+  in clips where only the voice is heard; the alt texts left out the numbers
+  and signs before a row ("12 people" was "people"), so those numbers
+  weren't checked either, and read a table without saying which column a
+  cell belongs to; and the text behind the pictures of a PDF had question
+  marks where the quotation marks were. A clip whose captions end too early
+  is now an error.
 - **New skill, gradvault-social-media-visibility: everything finished gets
   what makes people find it, without being asked.** For a video: the words
   people search for, a title and two others, a thumbnail and an upright

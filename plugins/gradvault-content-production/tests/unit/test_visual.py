@@ -83,6 +83,22 @@ def test_a_presenter_from_a_clear_picture_stands_at_the_right(tmp_path):
     assert at and min(at) > 960, "nothing of the presenter covers the words"
 
 
+@pytest.mark.parametrize("hat,beside", [(240, True), (640, False)], ids=["a narrow hat", "a wide hat"])
+def test_a_card_stands_beside_the_presenter_and_never_on_a_wide_hat(tmp_path, hat, beside):
+    figure = Image.new("RGBA", (800, 1000), (0, 0, 0, 0))
+    d = ImageDraw.Draw(figure)
+    d.ellipse((400 - hat / 2, 40, 400 + hat / 2, 340), fill=(200, 30, 200, 255))
+    d.rectangle((80, 340, 720, 1000), fill=(200, 30, 200, 255))
+    figure.save(tmp_path / "me.png")
+    r = _draw(tmp_path, ["cover"], person={"file": "me.png"}, object={"list": [["check", "Names"], ["cross", "Age"]]})
+    with Image.open(r["files"]["cover"]) as im:
+        w, h = im.size
+        card = [y for y in range(0, h, 4) if _near(im, (round(.072 * w) + 12, y), "#ffffff", 6)]
+        me = [y for y in range(0, h, 4) if any(_near(im, (x, y), "#c81ec8", 45) for x in range(0, w, 12))]
+    assert len(card) > 20 and len(me) > 100
+    assert (max(card) > min(me)) == beside, "beside: next to the figure; otherwise the whole card is above it"
+
+
 def _white(path, box):
     """The columns and rows with white in a part of a picture (shares of it)."""
     with Image.open(path) as im:

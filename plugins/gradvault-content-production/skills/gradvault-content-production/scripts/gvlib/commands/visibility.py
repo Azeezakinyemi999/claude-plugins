@@ -180,7 +180,22 @@ def _build(a, c):
     if r.get("look"):
         print(f"look at it before you hand it over: {c.layout.root / r['look']}")
     print("nothing was published or uploaded")
+    if not a.dry_run:
+        _then(c, it)
     return 0
+
+
+def _then(c, it) -> None:
+    """The step after a wide video's pack, or nothing. Whatever goes wrong
+    here must not spoil the pack."""
+    from .. import social
+
+    try:
+        text = social.step(c.ws, c.cfg, it)
+    except Exception as e:  # noqa: BLE001
+        text = f"WARN  the folders for the social pages could not be looked at ({type(e).__name__}: {e}); run `gv.py social list`"
+    if text:
+        print("\n" + text)
 
 
 def _show(a, c):

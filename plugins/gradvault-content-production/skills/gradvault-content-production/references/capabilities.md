@@ -95,7 +95,10 @@ The steps are in the skill gradvault-social-media-visibility.
 | Files a person changed, and finished files, are never replaced without a copy; names in `visibility.leave` are never touched | V | integration tests compare every byte |
 | What people type into YouTube (`search_words.py`) | V (tried on 2026-12-27) | a public address of YouTube's owner that nobody promises to keep; it refuses names, addresses and the brand |
 | Letters that run right to left on a picture | I | drawn with the system's fonts; nobody has looked at one yet |
-| Cutting the clips for Shorts, Reels and TikTok | U (not built) | the pack says where each clip begins and ends |
+| Upright clips of a finished wide video: a part of the picture, the presenter's own clip, captions cut for a phone, even sound, under 16 MB | V | tests with real small videos: the right picture at every change, every caption, the loudness; on 2026-12-28 the captions of all clips of 26 real videos were compared with their pictures |
+| Slides to swipe (pictures, and a PDF for LinkedIn), questions for polls and stories, covers | V | unit tests; looked at for 26 real videos |
+| Folders to post from: page, topic, post, with a list of what comes next | V | integration tests: nothing a person changed is replaced, nothing old is left behind |
+| Which pages want a label for AI content | V (Meta, LinkedIn: their own pages, read on 2026-12-28), otherwise I | X and WhatsApp are known from other websites, TikTok's page could not be opened; see accounts.md of the visibility skill |
 | Uploading, posting, scheduling, answering comments, changing an account | U (on purpose) | the user does it, or asks for it separately |
 
 ## Multilingual

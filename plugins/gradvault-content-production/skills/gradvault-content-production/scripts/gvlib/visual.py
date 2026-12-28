@@ -110,6 +110,12 @@ def width(f, text: str) -> float:
     return f.getlength(text)
 
 
+def one_name(a: str, b: str) -> bool:
+    """"School A" and "Version 2" are one name: never half of it on the next
+    line or in the next caption."""
+    return a[:1].isupper() and a[-1:].isalpha() and bool(re.match(r"(?:[A-HJ-Z]|\d+)(?!\w)", b))
+
+
 # ---------------------------------------------------------------- shapes
 
 def _canvas(size: Tuple[int, int], a: str, b: str, c: str) -> Image.Image:
@@ -193,6 +199,8 @@ def _mark(name: str, size: float, ink: str) -> Image.Image:
         im.alpha_composite(icon(name, size, PAPER, 0.15))
     elif name == "box":
         d.rounded_rectangle([0, 0, s - 1, s - 1], .23 * s, outline=CORAL, width=round(s * .105))
+    elif name == "dot":
+        d.ellipse([.34 * s, .34 * s, .66 * s, .66 * s], fill=ink)
     elif name != "none":
         im.alpha_composite(icon(name, size, CORAL if name == "question" else ink))
     return im
@@ -202,11 +210,12 @@ def _mark(name: str, size: float, ink: str) -> Image.Image:
 
 def _rows(o: Dict[str, Any], ink: str, blue: str, room: float) -> Image.Image:
     rows = [[*r, ""][:3] for r in o["list"]]
+    lead = any(r[0] != "none" for r in rows)            # a row without a sign begins where the others' words begin
     size, pad, gap = 84, 50, 34
     while True:
         f, g = font("bold", size * K, "".join(r[1] + r[2] for r in rows) + "A"), font("fat", size * 1.24 * K, o.get("title") or "A")
         mark = size * 1.04
-        w = max(width(f, r[1]) + ((mark + gap) * K if r[0] != "none" else 0) + (width(f, r[2]) + 60 * K if r[2] else 0) for r in rows)
+        w = max(width(f, r[1]) + ((mark + gap) * K if lead else 0) + (width(f, r[2]) + 60 * K if r[2] else 0) for r in rows)
         w = max(w, width(g, o.get("title") or "")) + 2 * pad * K
         if w <= room * K or size < 40:
             break
@@ -222,7 +231,7 @@ def _rows(o: Dict[str, Any], ink: str, blue: str, room: float) -> Image.Image:
         if m != "none":
             p = _mark(m, mark, blue)
             im.alpha_composite(p, (round(x), round(mid - p.height / 2)))
-            x += (mark + gap) * K
+        x += (mark + gap) * K if lead else 0
         d.text((x, mid), left, font=f, fill=ink, anchor="lm")
         if right:
             d.text((im.width - pad * K, mid), right, font=f, fill=CORAL if m in ("box", "cross", "question") else mix(ink, PAPER, .4), anchor="rm")
@@ -331,6 +340,25 @@ def framed(path: Path, w: float, h: float, turn: float = 0.0, border: float = 12
     card = _card(im.width + 2 * border * K, im.height + 2 * border * K, radius)
     card.paste(under.convert("RGB"), (round(border * K), round(border * K)), mask)
     return card.rotate(turn, Image.BICUBIC, expand=True) if turn else card
+
+
+def tag(text: str, ground: str, size: float = 25) -> Image.Image:
+    """A small label, such as "Example data"."""
+    f = font("bold", size * K, text)
+    im = Image.new("RGBA", (round(f.getlength(text) + 40 * K), round((size + 21) * K)), (0, 0, 0, 0))
+    d = ImageDraw.Draw(im)
+    d.rounded_rectangle([0, 0, im.width - 1, im.height - 1], 11 * K, fill=ground)
+    d.text((im.width / 2, im.height / 2), text, font=f, fill=PAPER, anchor="mm")
+    return im
+
+
+def tagged(im: Image.Image, text: str, ground: str) -> Image.Image:
+    """The picture with a small label across its lower edge, at the right."""
+    t = tag(text, ground)
+    out = Image.new("RGBA", (im.width, im.height + t.height // 2), (0, 0, 0, 0))
+    out.paste(im, (0, 0))
+    out.alpha_composite(t, (max(0, im.width - t.width - 26 * K), out.height - t.height))
+    return out
 
 
 def thing(o: Dict[str, Any], root: Path, ink: str, blue: str, room: float, high: float = 700) -> Image.Image:
@@ -634,12 +662,21 @@ def tall(kind: str, p: Dict[str, Any], look: Dict[str, str], who: Optional[Dict[
     y = h * top
     _put(base, words, m * K, y * K, False)
     y += words.height / K + gap
+    figure = None
     if o and who:
+        def sized(side: bool) -> Image.Image:
+            im = thing(o, root, look["ink"], look["blue"], w * .47 if side else room, h * (.3 if side else .24))
+            return _scaled(im, min(1, _room(im, w * .47 if side else room, h * (.36 if side else .2))))
+
         im = thing(o, root, look["ink"], look["blue"], room, h * .24)
-        beside = bool(who) and im.width <= .62 * W                  # a wide object goes over the presenter, any other beside
-        if beside:
-            im = thing(o, root, look["ink"], look["blue"], w * .47, h * .3)
-        im = _scaled(im, min(1, _room(im, w * .47 if beside else room, h * (.36 if beside else .2))))
+        beside = im.width <= .62 * W                                # a wide object goes over the presenter, any other beside
+        im = sized(beside)
+        if beside and who["cut"]:
+            figure = _figure(who, (W, H), .71, y / h, .31, low - .08)
+            x0, y0 = round(m * K), round((y + .035 * h) * K)
+            under = figure.getchannel("A").crop((x0, y0, x0 + im.width, y0 + im.height)).histogram()
+            if sum(under[128:]) > .015 * im.width * im.height:      # it would lie on the presenter's hat or shoulder
+                beside, figure, im = False, None, sized(False)
         if not beside:
             _put(base, im, m * K, y * K)
             y += im.height / K + gap
@@ -647,7 +684,7 @@ def tall(kind: str, p: Dict[str, Any], look: Dict[str, str], who: Optional[Dict[
         space = h * (low if kind == "cover" else 1.0) - y
         _put(base, framed(_inside(root, o["picture"]), w * .74, max(space * 1.35, h * .3), turn=3, border=10), w * .13 * K, y * K)
     elif who and who["cut"]:
-        base.alpha_composite(_figure(who, (W, H), .71 if beside else .62, y / h, .31, low - .08))
+        base.alpha_composite(figure or _figure(who, (W, H), .71 if beside else .62, y / h, .31, low - .08))
     elif who:
         box = _portrait(who, w * (.44 if beside else .6), h * low - y - (gap if kind == "cover" else .08 * h))
         _put(base, box, W - box.width - m * K, y * K)
@@ -667,6 +704,22 @@ def _site(base: Image.Image, site: str, m: float, h: float, look: Dict[str, str]
     pill = _card(w, ht, 33)
     ImageDraw.Draw(pill).text((w / 2, ht / 2), site, font=f, fill=look["ink"], anchor="mm")
     _put(base, pill, m * K, (h - 40) * K - ht)
+
+
+def header(base: Image.Image, cfg: Dict[str, Any], x: float, mid: float, ink: str) -> None:
+    """The logo on its plate and the web address beside it, on one line."""
+    from . import watermark
+
+    if watermark.wanted(cfg, None, "videos"):
+        logo, h = watermark.drawing(cfg), 46
+        logo = logo.resize((round(logo.width * h * K / logo.height), h * K), Image.LANCZOS)
+        plate = _card(logo.width + 28 * K, (h + 22) * K, 14, cfg["watermark"]["video_plate"] or PAPER)
+        plate.alpha_composite(logo, (14 * K, 11 * K))
+        _over(base, plate, round(x * K), round((mid - (h + 22) / 2) * K))
+        x += plate.width / K + 22
+    site = re.sub(r"^https?://(www\.)?|/+$", "", cfg["visibility"]["website"])
+    if site:
+        ImageDraw.Draw(base).text((x * K, mid * K), site, font=font("bold", 31 * K, site), fill=ink, anchor="lm")
 
 
 def _readable(pixels: float, what: str, notes: List[str], least: float = SMALLEST) -> None:

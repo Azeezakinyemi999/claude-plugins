@@ -1,0 +1,667 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "gradvault/social.schema.json",
+  "title": "A social plan: everything the social pages get from one finished wide video",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "item",
+    "name",
+    "language",
+    "clips",
+    "swipe",
+    "pages"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "item": {
+      "type": "string",
+      "minLength": 1,
+      "description": "the id from `gv.py social list`"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 5,
+      "maxLength": 110,
+      "description": "the topic; it becomes the name of its folder on every page"
+    },
+    "language": {
+      "type": "string",
+      "pattern": "^[a-z]{2,3}(-[A-Za-z0-9]{2,8})*$"
+    },
+    "link": {
+      "type": "string",
+      "pattern": "^$|^https://",
+      "description": "where the full video is or will be; {link} in a text becomes it"
+    },
+    "links": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^https://"
+      },
+      "description": "other addresses the texts may carry"
+    },
+    "public": {
+      "type": "boolean",
+      "description": "true: everybody can already watch the full video"
+    },
+    "wait": {
+      "type": "string",
+      "description": "why nothing of this may be posted yet; the folders then say (post later)"
+    },
+    "order": {
+      "type": "integer",
+      "minimum": 1,
+      "description": "its place in START HERE.txt"
+    },
+    "goes_with": {
+      "type": "string",
+      "minLength": 3,
+      "description": "the item it follows best, as START HERE.txt should name it"
+    },
+    "style": {
+      "enum": [
+        "dark",
+        "light"
+      ],
+      "description": "dark: the brand's colour outside, paper inside; light: the other way round"
+    },
+    "person": {
+      "description": "the presenter on the covers, as in a pack's picture",
+      "oneOf": [
+        {
+          "const": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "at": {
+              "type": "number",
+              "minimum": 0
+            },
+            "from": {
+              "type": "string"
+            },
+            "file": {
+              "type": "string"
+            },
+            "x": {
+              "type": "number"
+            },
+            "top": {
+              "type": "number"
+            },
+            "size": {
+              "type": "number"
+            },
+            "light": {
+              "type": "number"
+            },
+            "without": {
+              "type": "array"
+            }
+          },
+          "additionalProperties": false
+        }
+      ]
+    },
+    "presenter": {
+      "type": "array",
+      "description": "the presenter's own clip, without captions, logo or slides, and which part of the wide video it covers",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "clip"
+        ],
+        "properties": {
+          "clip": {
+            "type": "string"
+          },
+          "start": {
+            "type": "number",
+            "minimum": 0
+          },
+          "end": {
+            "type": "number"
+          },
+          "shift": {
+            "type": "number",
+            "description": "second t of the wide video is second t + shift of the clip"
+          }
+        }
+      }
+    },
+    "thumbnail": {
+      "description": "without it, the picture that lies beside the video. Else a wide picture in the workspace, or the words and the object to draw one with",
+      "oneOf": [
+        {
+          "type": "string",
+          "minLength": 5
+        },
+        {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "words"
+          ],
+          "properties": {
+            "words": {
+              "$ref": "#/$defs/lines"
+            },
+            "object": {
+              "$ref": "#/$defs/cover_object"
+            }
+          }
+        }
+      ]
+    },
+    "numbers": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "numbers the texts may use although nobody says them, such as a count you made yourself"
+    },
+    "clips": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 6,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "from",
+          "to",
+          "title",
+          "words",
+          "shots"
+        ],
+        "properties": {
+          "from": {
+            "$ref": "#/$defs/cut"
+          },
+          "to": {
+            "$ref": "#/$defs/cut"
+          },
+          "title": {
+            "type": "string",
+            "minLength": 5,
+            "maxLength": 70,
+            "description": "the name of the file"
+          },
+          "words": {
+            "$ref": "#/$defs/lines",
+            "description": "stand above the clip from the first picture to the last"
+          },
+          "shots": {
+            "type": "array",
+            "minItems": 1,
+            "maxItems": 12,
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "to": {
+                  "$ref": "#/$defs/cut",
+                  "description": "where the next shot begins; the last shot has none"
+                },
+                "big": {
+                  "const": true,
+                  "description": "the presenter alone, large"
+                },
+                "view": {
+                  "$ref": "#/$defs/box",
+                  "description": "the part of the wide picture that is shown"
+                },
+                "card": {
+                  "description": "the id of a scene whose card is drawn again with large letters, or a card",
+                  "oneOf": [
+                    {
+                      "type": "string"
+                    },
+                    {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "title"
+                      ],
+                      "properties": {
+                        "eyebrow": {
+                          "type": "string"
+                        },
+                        "title": {
+                          "type": "string"
+                        },
+                        "lines": {
+                          "type": "array",
+                          "items": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "hold": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 2,
+                  "description": "seconds the scene before still fades out"
+                },
+                "stay": {
+                  "$ref": "#/$defs/cut",
+                  "description": "the picture stays from this moment to the end of the shot, because the next scene already comes in"
+                },
+                "label": {
+                  "type": "string",
+                  "maxLength": 24,
+                  "description": "a small label on the view, such as Example data"
+                }
+              }
+            }
+          },
+          "cover": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "words": {
+                "$ref": "#/$defs/lines"
+              },
+              "object": {
+                "$ref": "#/$defs/cover_object"
+              }
+            }
+          }
+        }
+      }
+    },
+    "swipe": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "title",
+        "words",
+        "slides",
+        "end"
+      ],
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 5,
+          "maxLength": 90,
+          "description": "the name of the PDF, and its title on LinkedIn"
+        },
+        "words": {
+          "$ref": "#/$defs/lines"
+        },
+        "line": {
+          "type": "string",
+          "maxLength": 110,
+          "description": "one sentence below the words: what the reader gets"
+        },
+        "object": {
+          "$ref": "#/$defs/object"
+        },
+        "slides": {
+          "type": "array",
+          "minItems": 3,
+          "maxItems": 12,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "head"
+            ],
+            "properties": {
+              "head": {
+                "type": "string",
+                "minLength": 2,
+                "maxLength": 70
+              },
+              "text": {
+                "type": "string",
+                "maxLength": 260
+              },
+              "object": {
+                "$ref": "#/$defs/object"
+              },
+              "step": {
+                "const": true,
+                "description": "it gets the next number"
+              }
+            }
+          }
+        },
+        "end": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "words"
+          ],
+          "properties": {
+            "words": {
+              "$ref": "#/$defs/lines"
+            },
+            "ask": {
+              "type": "string",
+              "maxLength": 140
+            },
+            "label": {
+              "type": "string",
+              "maxLength": 20
+            },
+            "more": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "maxItems": 3
+            }
+          }
+        }
+      }
+    },
+    "question": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "text"
+      ],
+      "properties": {
+        "text": {
+          "type": "string",
+          "minLength": 8
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "answers": {
+          "type": "array",
+          "maxItems": 4,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "right": {
+          "type": "integer",
+          "minimum": 1,
+          "description": "a quiz: the number of the right answer"
+        },
+        "why": {
+          "type": "string",
+          "minLength": 10
+        },
+        "many": {
+          "type": "boolean",
+          "description": "people may choose several answers"
+        }
+      }
+    },
+    "pages": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "array",
+        "minItems": 1,
+        "maxItems": 9,
+        "items": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "use",
+            "title"
+          ],
+          "properties": {
+            "use": {
+              "type": "string",
+              "pattern": "^(swipe|video|thumbnail|story|poll|text|clip [1-9]|slide [1-9][0-9]?)$",
+              "description": "what is uploaded"
+            },
+            "title": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 80,
+              "description": "the name of its folder"
+            },
+            "text": {
+              "type": "string",
+              "minLength": 15
+            },
+            "thread": {
+              "type": "array",
+              "minItems": 2,
+              "maxItems": 10,
+              "items": {
+                "type": "string",
+                "minLength": 10
+              }
+            },
+            "alt": {
+              "type": "string"
+            },
+            "note": {
+              "type": "string",
+              "description": "one more line in Read this first.txt"
+            }
+          },
+          "not": {
+            "required": [
+              "text",
+              "thread"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "cover_object": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "the one thing on a cover or thumbnail",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "a heading on list, struck, note and stamp"
+        },
+        "list": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": "[mark, words, words at the right]; mark: check, cross, box, question, dot, none, search, mail, file"
+        },
+        "struck": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "string"
+          },
+          "description": "words crossed out"
+        },
+        "note": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 4,
+          "items": {
+            "type": "string"
+          },
+          "description": "a letter somebody is writing"
+        },
+        "search": {
+          "type": "string",
+          "maxLength": 40
+        },
+        "stamp": {
+          "type": "string",
+          "maxLength": 14,
+          "description": "a paper with a stamp on it"
+        },
+        "yes_no": {
+          "const": true,
+          "description": "a tick and a cross"
+        },
+        "picture": {
+          "type": "string",
+          "description": "a picture file in the workspace"
+        }
+      }
+    },
+    "cut": {
+      "type": "string",
+      "pattern": "^([0-9]+:)?[0-9]{1,2}:[0-5][0-9](\\.[0-9])?$"
+    },
+    "lines": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 4,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "box": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 4,
+      "items": {
+        "type": "integer",
+        "minimum": 0,
+        "maximum": 4096
+      }
+    },
+    "object": {
+      "type": "object",
+      "additionalProperties": false,
+      "minProperties": 1,
+      "description": "one drawn thing. *stars* mark words, [brackets] what the reader fills in",
+      "properties": {
+        "title": {
+          "type": "string",
+          "description": "a small heading on rows, letter and struck"
+        },
+        "rows": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 7,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 3,
+            "items": {
+              "type": "string"
+            }
+          },
+          "description": "[mark, words, words at the right]; mark: check, cross, box, question, dot, none, or one or two letters or figures"
+        },
+        "compare": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "no",
+            "yes"
+          ],
+          "properties": {
+            "no": {
+              "type": "string"
+            },
+            "yes": {
+              "type": "string"
+            },
+            "no_label": {
+              "type": "string"
+            },
+            "yes_label": {
+              "type": "string"
+            }
+          }
+        },
+        "letter": {
+          "oneOf": [
+            {
+              "type": "string"
+            },
+            {
+              "type": "array",
+              "minItems": 1,
+              "maxItems": 5,
+              "items": {
+                "type": "string"
+              }
+            }
+          ],
+          "description": "words somebody writes, by paragraph"
+        },
+        "search": {
+          "type": "string"
+        },
+        "struck": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 5,
+          "items": {
+            "type": "string"
+          }
+        },
+        "big": {
+          "type": "string",
+          "maxLength": 14
+        },
+        "under": {
+          "type": "string",
+          "description": "below the big words"
+        },
+        "table": {
+          "type": "array",
+          "minItems": 2,
+          "maxItems": 7,
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "maxItems": 4,
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "still": {
+          "type": "number",
+          "minimum": 0,
+          "description": "a picture of the finished video, at this second"
+        },
+        "picture": {
+          "type": "string",
+          "description": "a picture file in the workspace"
+        },
+        "box": {
+          "$ref": "#/$defs/box"
+        },
+        "shows": {
+          "type": "string",
+          "description": "still and picture: what can be seen, for the alt text"
+        },
+        "label": {
+          "type": "string",
+          "maxLength": 24,
+          "description": "a small label on still or picture, such as Example data"
+        }
+      }
+    }
+  }
+}

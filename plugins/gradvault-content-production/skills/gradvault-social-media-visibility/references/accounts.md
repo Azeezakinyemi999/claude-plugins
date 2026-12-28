@@ -60,6 +60,8 @@ name in both spellings.
   likes.
 - Look regularly at **Account status**: it says whether strangers are shown
   the posts at all.
+- When clips show an AI avatar: the label for the account, see
+  [AI content](#ai-content).
 
 ## TikTok
 
@@ -76,7 +78,8 @@ name in both spellings.
 - A page, or a profile with professional mode. Posts are public, and people
   can follow.
 - The "About" part is complete, with the right category and the website.
-- Look regularly at the page's status, as on Instagram.
+- Look regularly at the page's status, as on Instagram. The same label for
+  AI content exists here, too.
 
 ## LinkedIn
 
@@ -115,6 +118,48 @@ name in both spellings.
 - A complete profile, with the own web address as the handle if the user
   likes. The best post is pinned.
 - Follow academic feeds and starter packs from the field.
+
+## AI content
+
+The pages want viewers to know when a person, a voice or a scene was made
+with AI. The user switches the label on, for each post and once for an
+account. The text of each post says it as well, for people who miss the label.
+
+| Page | What it asks for | Where the user finds it |
+|---|---|---|
+| Instagram, Facebook, Threads | a label on every post with a realistic video, picture or voice made with AI. Without it a post isn't recommended to strangers | while sharing the post |
+| Instagram: the account | "AI-generated profile", when it regularly shows a person made with AI | Edit profile |
+| Facebook: the page | "AI-generated Page", for the same reason | the page's own settings |
+| TikTok | a label on realistic people and scenes made with AI | More options, before posting |
+| YouTube | "Altered or synthetic content" | [youtube.md](youtube.md) |
+| LinkedIn | nothing. It recommends telling people, so the text does | |
+| X | nothing in general. There is a switch "Made with AI" | the flag below the text |
+| WhatsApp channel | a label that is only just being introduced. Once it is on, it stays | hold the post, "Add AI content label" |
+
+**An avatar of the user themselves.** None of these pages says whether it
+counts as a person made with AI. A viewer can't see the difference, so treat
+it as one and label every clip.
+
+**The label for the account is the user's decision**, because everybody sees
+it on their profile. Tell them both sides: Instagram says that the reach
+stays the same with it, and that it can shrink without it.
+
+Pictures without the presenter, such as slides to swipe, need no label.
+
+Read on 2026-12-28. Look again every three months, because these rules change
+often.
+
+- From the pages themselves: Meta
+  ([rules](https://transparency.meta.com/enforcement/taking-action/transparency-for-ai-generated-media/),
+  [announcement](https://about.fb.com/news/2024/04/metas-approach-to-labeling-ai-generated-content-and-manipulated-media/)),
+  Instagram ([label for accounts](https://creators.instagram.com/blog/ai-generated-profile-label)),
+  LinkedIn ([labels](https://www.linkedin.com/help/linkedin/answer/a6282984),
+  [advice](https://www.linkedin.com/help/linkedin/answer/a1481496)).
+- Only from what others write: X
+  ([steps](https://roboin.io/article/en/2026/03/03/how-to-add-a-made-with-ai-label-to-x-posts/)),
+  WhatsApp ([test version](https://wabetainfo.com/whatsapp-is-rolling-out-ai-content-label-for-channels-on-android/)).
+- [TikTok's own page](https://support.tiktok.com/en/using-tiktok/creating-videos/ai-generated-content)
+  could not be opened. The line above is what a search shows of it.
 
 ## Every page
 

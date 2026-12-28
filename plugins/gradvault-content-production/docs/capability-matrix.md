@@ -57,7 +57,8 @@ lesson was used, and no HeyGen call was made during development.
 | K | Duplicate prevention, safe retries, recovery after interruption | Locally verified (state) / Mock-tested (HeyGen) | a status check never submits a render |
 | K | Spending gate: production phase, current-session approval bound to the exact request and job (12 h, one send), per-session cap, machine-wide spend log, guard hook registered by the plugin, everything else refused | Locally verified (hook) / Mock-tested (HeyGen) | the guard trusts that a recorded yes was the user's; for a linked (not installed) copy it is active only after a skill is invoked |
 
-| (asked for on 2026-12-27) | Every finished video, picture and set of documents gets its title, picture, description, tags, posts and settings by itself, checked against what it says and against each page's limits | Locally verified | prepared only, never published. Two trials with a fresh Claude and one real conversation started it without being asked; clips are marked, not cut |
+| (asked for on 2026-12-27) | Every finished video, picture and set of documents gets its title, picture, description, tags, posts and settings by itself, checked against what it says and against each page's limits | Locally verified | prepared only, never published. Two trials with a fresh Claude and one real conversation started it without being asked |
+| (asked for on 2026-12-27) | Folders to post from for each of the creator's pages: upright clips, slides to swipe, polls and stories, covers and texts, one folder for each topic and post | Locally verified | made for 26 real videos on one Mac and looked at; how the pages themselves show them was not tried, because nothing is posted |
 
 ## By mode
 
@@ -81,4 +82,4 @@ lesson was used, and no HeyGen call was made during development.
 | 16 | Updating resources | Locally verified | no (an outdated render needs a new yes) |
 | 17 | Quality-control audit | Locally verified | no |
 | 18 | Picture for a post | Locally verified (one trial with a fresh Claude) | no |
-| 19 | Visibility (by itself, after every finished item) | Locally verified | no |
+| 19 | Visibility and the folders to post from (by itself, after every finished item) | Locally verified | no |

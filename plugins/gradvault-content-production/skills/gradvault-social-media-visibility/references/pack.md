@@ -80,7 +80,9 @@ the captions and names the right ones. Look at the first frame of each clip:
 where one scene fades into the next, it shows both. Then begin a little
 later, if the first word leaves room. `first_words` stand large on that
 frame, so they are the problem or the surprise: "Asking isn't enough". The
-pack says where to cut. Cutting them is the user's step.
+pack says where to cut. When the settings name pages for
+[the folders to post from](social-folders.md), the clips are cut there;
+otherwise that is the user's step.
 
 **`why`** is worth the most care, because it sounds like a person. Take it
 from what the creator says: "You send the request on the last day and think

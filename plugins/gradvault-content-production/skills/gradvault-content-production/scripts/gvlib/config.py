@@ -81,6 +81,7 @@ DEFAULTS: Dict[str, Any] = {
         "hashtag": "",
         "tags": [],
         "highlight": "#ffc233",
+        "social": {"folder": "Social media", "pages": {}, "first_week": "", "others": "The other videos"},
     },
     "video": {
         "provider": "heygen",
@@ -205,6 +206,8 @@ def problems(cfg: Dict[str, Any]) -> List[str]:
 # The pages a visibility pack can write for. visibility.NETWORKS knows what each one allows.
 VISIBILITY_NETWORKS = ("youtube", "community", "instagram", "tiktok", "facebook", "linkedin", "x", "threads", "whatsapp",
                        "pinterest", "reddit", "bluesky")
+# The pages that can get a folder with everything to post (social.USES says what each one takes).
+SOCIAL_PAGES = ("linkedin", "threads", "x", "instagram", "tiktok", "whatsapp", "facebook", "community")
 INVITE = re.compile(r"chat\.whatsapp\.com|t\.me/(?:\+|joinchat)|discord\.gg|discord\.com/invite", re.I)
 
 
@@ -228,10 +231,29 @@ def _visibility_problems(v: Dict[str, Any]) -> List[str]:
             out.append(f"visibility: {f!r} must be a folder inside the workspace, such as \"Ready to post\"")
     if v["since"] and since(v["since"]) is None:
         out.append(f"visibility.since must be a day such as \"2027-01-31\", or \"2027-01-31 18:30\", got {v['since']!r}")
+    s = v["social"]
+    if not str(s["folder"]).strip() or Path(s["folder"]).is_absolute() or ".." in Path(s["folder"]).parts or str(s["folder"]).startswith("~"):
+        out.append(f"visibility.social.folder: {s['folder']!r} must be a folder inside the workspace, such as \"Social media\"")
+    for n, name in s["pages"].items():
+        if n not in SOCIAL_PAGES:
+            out.append(f"visibility.social.pages: {n!r} is not one of {', '.join(SOCIAL_PAGES)}")
+        if not str(name).strip(" .") or re.search(r"[\\/:*?\"<>|]", str(name)):
+            out.append(f"visibility.social.pages: {name!r} can't be the name of a folder")
+    if len({str(x).lower() for x in s["pages"].values()}) < len(s["pages"]):
+        out.append("visibility.social.pages: two pages have the same folder")
+    if s["first_week"] and not _monday(s["first_week"]):
+        out.append(f"visibility.social.first_week must be a Monday such as \"2027-01-04\", got {s['first_week']!r}")
     holes = set(re.findall(r"\{([^{}]*)\}", v["name"]))
     if "title" not in holes or holes - {"lesson", "module", "number", "title"}:
         out.append("visibility.name needs {title}, and may use {lesson}, {module} and {number}")
     return out
+
+
+def _monday(text: str) -> bool:
+    try:
+        return dt.date.fromisoformat(str(text)).weekday() == 0
+    except ValueError:
+        return False
 
 
 def since(text: str) -> Optional[dt.datetime]:

@@ -22,8 +22,9 @@ gradvault-content-production; edit `gradvault.toml` for preferences.
 | `videos/` | the voice and render of each video, with their job ledgers | skill |
 | `recordings/` | your own screen recordings | you |
 | `glossary/` | terminology.json for translations | skill and reviewers |
-| `visibility/` | for each finished item: search words, titles, texts, posts | skill |
+| `visibility/` | for each finished item: search words, titles, texts, posts; in `social/` the plan of a video's folders to post from | skill |
 | `Ready to post/` | finished videos and pictures under clear names, with their texts (`visibility.folder`) | skill, and you |
+| `Social media/` | folders to post from: one for each page, topic and post (`visibility.social.folder`) | skill, and you |
 | `reports/` | inventory, coverage, gaps, QA, pages to look at | skill |
 | `assets/` | logo, images you supply | you |
 | `.gradvault/` | manifest, approvals, event log, extracted text | skill only; do not edit |

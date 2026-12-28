@@ -18,7 +18,9 @@ the creator's own material:
   a picture or the documents of a lesson are finished, it makes what helps
   people find them: search words, titles, a thumbnail, the description with
   chapters, tags, a comment to pin, and one post for each of the creator's
-  pages. It prepares; the creator posts.
+  pages. From a video it also fills folders to post from: upright clips,
+  slides to swipe, questions and texts, sorted by page. It prepares; the
+  creator posts.
 
 Nothing here publishes, schedules, connects social accounts or changes a
 subscription. A HeyGen call that spends credits or plan allowance needs the

@@ -112,8 +112,15 @@ Each item says what happens instead.
 
 - **Nothing is published.** Uploading, posting, scheduling, answering
   comments and changing account settings are the user's own steps.
-- **The clips are marked, not cut.** A pack says from which second to which
-  a Short, Reel or TikTok can run. Cutting them is not built.
+- **Clips are cut only for the folders to post from**, so only when
+  `[visibility.social.pages]` names pages, and only from a wide video.
+  Without them a pack says from which second to which a clip can run.
+- **What a clip shows is chosen by Claude and has to be looked at.** The
+  check knows the words and the times. It doesn't see that a view cuts
+  through a word or begins while a scene still moves. A view is a part of the
+  wide picture, so what is small there stays small.
+- **The folders don't know what was posted.** Which topic comes next is for
+  the user to remember.
 - **Two safety nets have limits.** The commands always say what comes next.
   The hook before the end of a turn works only in a conversation that has
   used one of the three skills, only for files finished in the last twelve
@@ -130,9 +137,10 @@ Each item says what happens instead.
   said in the video or the document. Whether a sentence promises too much
   is for the reader.
 - **Limits change.** They were read on the platforms' own pages on
-  2026-12-27 where such a page gives one; the reference files name the
-  source of each. Bluesky's and Reddit's pages, and TikTok's and
-  Instagram's rules on labelling AI content, could not be read.
+  2026-12-27 and 28 where such a page gives one; the reference files name
+  the source of each. Bluesky's, Reddit's and TikTok's pages could not be
+  read. What X and WhatsApp call their label for AI content is known only
+  from other websites.
 - **Search words show what people type, not how many do.** The address
   behind `search_words.py` is public, but nobody promises that it stays.
 - **Cutting out the presenter needs a Mac** (macOS 14 or later with

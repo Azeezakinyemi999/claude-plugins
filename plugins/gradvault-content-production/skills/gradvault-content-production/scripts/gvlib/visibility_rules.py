@@ -292,6 +292,13 @@ def _spelled(cfg: Dict[str, Any]) -> Optional["re.Pattern[str]"]:
     return re.compile(r"\b" + r"[\s-]?".join(map(re.escape, parts)) + r"\b", re.I) if parts else None
 
 
+def _no_address(text: str, starts: Sequence[str]) -> str:
+    """Without the user's own web address as people say it: www.name.com."""
+    for host in {h for h in (urlsplit(u).hostname for u in starts) if h}:
+        text = re.sub(rf"(?i)(?<![\w.])(?:www\.)?{re.escape(re.sub(r'^www[.]', '', host))}(?![\w-])", " ", text)
+    return text
+
+
 def _text(out: _Out, where: str, text: str, cfg: Dict[str, Any], exact: Set[str], starts: Sequence[str]) -> None:
     """What holds for every sentence the public will read."""
     if "TODO" in text:
@@ -312,7 +319,7 @@ def _text(out: _Out, where: str, text: str, cfg: Dict[str, Any], exact: Set[str]
     out.look(not re.search(r"\bguarantee", text, re.I), f"{where}: \"guarantee\": keep it only if the source says exactly that")
     name = cfg["brand"]["name_written"]
     pat = _spelled(cfg)
-    for m in pat.finditer(HASHTAG.sub(" ", URL.sub(" ", text))) if pat else ():
+    for m in pat.finditer(_no_address(HASHTAG.sub(" ", URL.sub(" ", text)), starts)) if pat else ():
         out.no(m.group() == name, f"{where}: write {name}, not \"{m.group()}\"")
     out.look("@" not in EMAIL.sub("", text) or not re.search(r"(?<!\w)@\w", URL.sub("", text)),
              f"{where}: it names somebody with @; keep that only if they agreed or it is your own page")

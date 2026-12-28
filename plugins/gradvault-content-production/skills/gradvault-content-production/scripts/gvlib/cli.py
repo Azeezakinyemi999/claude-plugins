@@ -8,7 +8,7 @@ import sys
 from typing import List
 
 GROUPS = ["core", "sources", "curriculum", "lessons", "documents", "slides", "assessments",
-          "video", "logo", "visibility", "language", "quality", "operations"]
+          "video", "logo", "visibility", "social", "language", "quality", "operations"]
 
 EPILOG = """\
 Modes and the commands they use (see the skill's workflows/ for the full steps):
@@ -26,6 +26,7 @@ Modes and the commands they use (see the skill's workflows/ for the full steps):
   multi-scene  storyboard ..., video request (one render), video compose --final
   logo         logo check, logo video FILE --out FILE (a video that is already finished)
   visibility   visibility due|list|new|stills|check|build|show|skip (what is finished gets its title, picture and posts)
+  social       social list|new|scenes|check|build|start (a folder for each social page, with everything to post by hand)
   languages    glossary show|sync|validate|approve, translate languages|new|check|save|approve|status|show,
                video subtitles|dub
   module       module M-01

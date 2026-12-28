@@ -91,6 +91,16 @@ hashtag = ""                       # your own one, last in every list; empty: ma
 tags = []                          # added to every video's tags; empty: the brand's name, written and spoken
 highlight = "#ffc233"              # the colour of the strongest words on a thumbnail
 
+[visibility.social]                # folders to post from by hand: one for each page, one for each topic, one for each post
+folder = "Social media"
+first_week = ""                    # the Monday the first lesson goes out, e.g. "2027-01-04": it dates the list in START HERE.txt
+others = "The other videos"        # the heading there for videos that are no lessons
+
+[visibility.social.pages]          # page = the name of its folder. Empty: no such folders.
+                                   # linkedin, threads, x, instagram, tiktok, whatsapp, facebook, community (YouTube)
+# instagram = "Instagram"
+# linkedin = "LinkedIn page"
+
 [visibility.playlists]             # name = address; a pack picks one by its name
 # "Learning Hub" = "https://www.youtube.com/playlist?list=..."
 

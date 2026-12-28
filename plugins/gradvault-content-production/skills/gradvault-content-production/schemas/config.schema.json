@@ -104,7 +104,8 @@
         "category": {"type": "string", "minLength": 1},
         "hashtag": {"type": "string"},
         "tags": {"type": "array", "uniqueItems": true, "items": {"type": "string", "minLength": 2}},
-        "highlight": {"type": "string"}
+        "highlight": {"type": "string"},
+        "social": {"type": "object", "additionalProperties": false, "description": "folders to post from: one for each page, in it one for each topic, in that one for each post", "properties": {"folder": {"type": "string", "description": "where they are, inside the workspace"}, "pages": {"type": "object", "additionalProperties": {"type": "string", "minLength": 1}, "description": "page = the name of its folder; empty: no such folders"}, "first_week": {"type": "string", "description": "the Monday the first lesson goes out, e.g. 2027-01-04; it dates the list in START HERE.txt; empty: no dates"}, "others": {"type": "string", "minLength": 1, "description": "the heading in START HERE.txt above the videos that are no lessons"}}}
       }
     },
     "video": {

@@ -30,7 +30,7 @@ reads it should still have learned something.
 
 **When a clip or the video goes with it,** the user switches on the label
 for AI content, because the presenter is an AI avatar. The posts file says
-so.
+so. What each page asks for is in [accounts.md](accounts.md#ai-content).
 
 - [YouTube community](#youtube-community)
 - [Instagram](#instagram)
@@ -146,16 +146,24 @@ text, and answers to what others write.
 
 ## Where the figures come from
 
-Read on 2026-12-27. Look again every three months. When a figure below has no
+Read on 2026-12-27 and 2026-12-28. Look again every three months. When a figure below has no
 source, it is not from the page's own help, so the pack stays well under it.
 
 | Page | Its own figures | Source |
 |---|---|---|
 | Instagram | caption 2,200 characters, 30 hashtags, 20 @; alt text 1,000 for a picture | [Meta: publishing](https://developers.facebook.com/docs/instagram-platform/instagram-graph-api/reference/ig-user/media) |
+| | 20 pictures or videos in a post | [Several in one post](https://help.instagram.com/269314186824048) |
+| | reels over 3 minutes aren't recommended to new people | [Reels](https://help.instagram.com/225190788256708) |
 | TikTok | caption 2,200; a switch that labels a video as made with AI | [TikTok: posting](https://developers.tiktok.com/doc/content-posting-api-reference-direct-post) |
 | LinkedIn | post 3,000 characters | [Posts](https://www.linkedin.com/help/linkedin/answer/a528176) |
+| | one document for a post, 300 pages and 100 MB | [Documents](https://www.linkedin.com/help/linkedin/answer/a523054) |
+| | a page's video: 3 seconds to 10 minutes, 5 GB | [Videos](https://www.linkedin.com/help/linkedin/answer/a1311816) |
 | X | 280; a link counts 23, an emoji 2 | [Counting characters](https://docs.x.com/resources/fundamentals/counting-characters) |
+| | a video of 140 seconds and 512 MB without Premium | [Videos](https://help.x.com/en/using-x/x-videos) |
 | Threads | 500; one topic tag for each post | [Meta: Threads posts](https://developers.facebook.com/documentation/threads/posts) |
+| | 10 pictures or videos in a post, a video of 5 minutes | [Posting](https://help.instagram.com/1356090605000312) |
+| WhatsApp channel | a poll: 255 characters, 12 answers of 100. A post can be changed or deleted for 30 days | [Polls](https://faq.whatsapp.com/223836640775084), [changing](https://faq.whatsapp.com/570885829066102) |
+| | the size of a video isn't said for channels. General pages name [16 MB](https://faq.whatsapp.com/239536730601513/) and [100 MB](https://faq.whatsapp.com/453914586839706/), so clips stay under 16 | |
 | Pinterest | title 100, description 800; 1000 × 1500 | [Pin specifications](https://help.pinterest.com/en/article/review-pin-specs) |
 | | alt text 500 | [Alternative text](https://help.pinterest.com/en/business/article/add-alternative-text-to-your-pins) |
 | YouTube community | none found for the length; 1,000 is ours | [Posts](https://support.google.com/youtube/answer/9409631) |
@@ -166,5 +174,6 @@ source, it is not from the page's own help, so the pack stays well under it.
   still allows 30.
 - How much people see before "more" is measured by others, not published by
   the pages. The pack uses short first sentences, so it doesn't matter much.
-- TikTok's and Instagram's own rules about labelling AI content could not be
-  read that day. Switching the label on is right in any case.
+- TikTok's help pages could not be opened. How many pictures a post there
+  takes, and how long a clip may be, is not confirmed. Nine pictures and a
+  clip under a minute are far below what others name.
