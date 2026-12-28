@@ -13,17 +13,20 @@ from pathlib import Path
 
 import pytest
 import social_plans as sp
+import visibility_packs as vp
 from conftest import needs_ffmpeg, run_gv
 from PIL import Image
 
 from gvlib import jsonio, social, upright, visual
 from gvlib import visibility as vis
+from gvlib import visibility_rules as rules
 from gvlib.config import load
 from gvlib.manifest import Workspace
 from gvlib.timing import Cue
 from gvlib.upright import Clip, Presenter, Shot, UprightError
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "integration"))
+from test_video import FINAL, VID, built, composed  # noqa: E402, F401
 from test_visibility import _plan, _set  # noqa: E402
 
 pytestmark = needs_ffmpeg
@@ -366,6 +369,100 @@ def test_without_pages_there_is_nothing_to_make_and_pictures_get_no_folders(ws):
     _pages(ws, {})
     r = run_gv("-w", ws, "social", "list")
     assert r.returncode == 1 and "no pages are named" in r.stdout + r.stderr
+
+
+# ---------------------------------------------------------------- YouTube
+
+def _texts(ws, **changes):
+    """The text file that a pack puts beside the finished video."""
+    p, name = vp.pack(name=NAME, **changes), vis.label(NAME)
+    f = ws / "Ready to post" / f"{name} - {vis.TEXTS['video']}"
+    f.write_text(rules.youtube_text(p, vp.settings(), {"captions": f"{name} - captions for upload.srt"}))
+    return p
+
+
+def _state(ws):
+    return json.loads(run_gv("-w", ws, "social", "list", "--json", check=True).stdout)[0]["state"]
+
+
+def test_youtube_gets_the_full_video_and_one_file_for_each_text(ws):
+    _pages(ws, {"youtube": "YouTube", "x": "X"})
+    assert _state(ws) == "changed", "a page was added, and its folder is still missing"
+    r = run_gv("-w", ws, "social", "build", ITEM)
+    assert r.returncode == 1 and f"YouTube: there are no texts for {NAME}; build its visibility pack first" in r.stdout + r.stderr
+    p, before = _texts(ws), {f: _sha(f) for f in (ws / "Ready to post").iterdir()}
+    run_gv("-w", ws, "social", "build", ITEM, check=True)
+    d = ws / "Social media" / "YouTube" / NAME
+    assert sorted(f.name for f in d.iterdir()) == sorted(["0 - Read this first.txt", f"{NAME}.mp4", "Thumbnail.jpg", "Captions.srt", *social.FIELDS.values()])
+    assert {f: _sha(f) for f in before} == before, "what lies beside the video stays as it is"
+    beside = ws / "Ready to post"
+    assert [_sha(d / f) for f in (f"{NAME}.mp4", "Thumbnail.jpg", "Captions.srt")] == [before[beside / f] for f in (f"{NAME}.mp4", f"{vis.label(NAME)} - thumbnail.jpg", f"{NAME}.srt")]
+    assert (d / "Title.txt").read_text() == p["title"] + "\n" and (d / "Description.txt").read_text() == rules.description(p, vp.settings()).strip() + "\n"
+    settings = (d / "Settings.txt").read_text()
+    assert "Subtitles: Captions.srt\n" in settings and settings.count("Made for kids:") == settings.count("Altered or synthetic content: Yes") == 1
+    first = (d / "0 - Read this first.txt").read_text()
+    assert first.startswith(NAME.upper() + "\nFor: YouTube\n") and "Don't upload it again." in first
+    listed = (ws / "Social media" / "YouTube" / social.VIDEOS_LIST).read_text()
+    assert f"{NAME}\n   Title: {p['title']}\n   Watch: {sp.LINK}\n" in listed
+    assert "except the full videos: 1 is on YouTube already, but not public." in (ws / "Social media" / "START HERE.txt").read_text()
+    assert _state(ws) == "ready" and (ws / "Social media" / CLIP / "Asking isn't enough.mp4").is_file()
+    if sys.platform != "win32":
+        assert {oct(f.stat().st_mode & 0o777) for f in (ws / "Social media").rglob("*") if f.is_file()} == {"0o644"}, "readable for whoever gets the folder"
+
+
+def test_older_texts_get_the_two_settings_they_do_not_have_yet(ws):
+    _pages(ws, {"youtube": "YouTube", "x": "X"})
+    _texts(ws)
+    f = ws / "Ready to post" / f"{vis.label(NAME)} - {vis.TEXTS['video']}"
+    f.write_text("\n".join(r for r in f.read_text().splitlines() if not r.startswith(("Made for kids", "Altered or"))) + "\n")
+    run_gv("-w", ws, "social", "build", ITEM, check=True)
+    settings = (ws / "Social media/YouTube" / NAME / "Settings.txt").read_text()
+    assert settings.endswith(f"\n{rules.KIDS}\n{rules.MADE_WITH_AI}\n")
+    f.write_text("TITLE\nOne title\n")
+    r = run_gv("-w", ws, "social", "build", ITEM)
+    assert r.returncode == 1 and "has no TITLE or no DESCRIPTION AND HASHTAGS" in r.stdout + r.stderr
+    f.write_text("TITLE\r\nOne title\r\n\r\n\r\nDESCRIPTION AND HASHTAGS\r\nTwo dates to write down.\r\n")            # saved by hand on another computer
+    run_gv("-w", ws, "social", "build", ITEM, check=True)
+    left = sorted(p.name for p in (ws / "Social media/YouTube" / NAME).iterdir())
+    assert left == sorted(["0 - Read this first.txt", f"{NAME}.mp4", "Thumbnail.jpg", "Captions.srt", "Title.txt", "Description.txt"])
+
+
+def test_another_title_in_the_pack_makes_the_folder_due_again(ws):
+    _pages(ws, {"youtube": "YouTube", "x": "X"})
+    _texts(ws)
+    run_gv("-w", ws, "social", "build", ITEM, check=True)
+    assert _state(ws) == "ready"
+    _texts(ws, title="How to plan a statement of purpose for graduate school")
+    assert _state(ws) == "changed"
+    run_gv("-w", ws, "social", "build", ITEM, check=True)
+    assert (ws / "Social media/YouTube" / NAME / "Title.txt").read_text().startswith("How to plan") and _state(ws) == "ready"
+    Image.new("RGB", (1920, 1080), RED).save(ws / "Ready to post" / f"{vis.label(NAME)} - thumbnail.jpg")
+    assert _state(ws) == "changed", "another picture"
+
+
+def test_a_video_that_was_built_here_gets_its_folders_from_its_pack(composed, tmp_path):  # noqa: F811
+    """The build lies in deliverables/ under a technical name. Its picture, its texts and the copy with the clear name lie elsewhere."""
+    ws = Path(shutil.copytree(composed, tmp_path / "built", symlinks=True))
+    _set(ws, networks=["youtube", "linkedin"], website="https://www.example.org", channel="https://www.youtube.com/@synthetic")
+    _pages(ws, {"youtube": "YouTube", "linkedin": "LinkedIn page"})
+    toml = ws / "gradvault.toml"
+    toml.write_text(toml.read_text().replace('ai_disclosure = ""', 'ai_disclosure = "Presented by an AI avatar of A. Synthetic."'))
+    w, cfg, p, it = _plan(ws, VID, chapters=[], shorts=[])
+    p["posts"]["linkedin"][0]["text"] = "A blank page is where most statements of purpose go wrong. Draw four boxes first. {link}"
+    vis.build(w, cfg, p, it)
+    it = vis.find(w, cfg, VID)
+    said = rules.spoken(vis._cues(it.captions))
+    a, z = said[0][0], next(e for _, e, _ in said if e - said[0][0] >= social.CLIP_LEAST)
+    clip = {"from": rules.tenth(a), "to": rules.tenth(z, True), "title": "The four parts", "words": ["Blank", "*page?*"], "shots": [{"view": [100, 60, 900, 600]}]}
+    posts = {"linkedin": [{"use": "video", "title": "The whole lesson", "text": sp.POSTS["linkedin"][1]["text"]}]}
+    social.build(w, cfg, {**sp.plan(item=VID, name=it.name, clips=[clip], link=""), "pages": posts}, it)
+    d = ws / "Social media"
+    for folder in (f"YouTube/{it.name}", f"LinkedIn page/{it.name}/1 - Full video - The whole lesson"):
+        assert _sha(d / folder / f"{it.name}.mp4") == _sha(ws / FINAL), folder
+        assert _sha(d / folder / "Thumbnail.jpg") == _sha(ws / "Ready to post" / f"{vis.label(it.name)} - thumbnail.jpg"), folder
+        assert (d / folder / "Captions.srt").is_file(), folder
+    assert "IT ISN'T ON YOUTUBE YET\n- Upload: " + it.name + ".mp4" in (d / f"YouTube/{it.name}/0 - Read this first.txt").read_text()
+    assert social.state(w, cfg, vis.find(w, cfg, VID)) == "ready"
 
 
 # ---------------------------------------------------------------- the step after a pack

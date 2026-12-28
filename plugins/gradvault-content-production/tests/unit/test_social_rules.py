@@ -229,6 +229,81 @@ def test_what_has_to_wait_says_so_first():
     assert social.topic_name(p) == sp.NAME + " (post later)" and social.topic_name(sp.plan()) == sp.NAME
 
 
+# ---------------------------------------------------------------- YouTube
+
+TUBE = {"youtube": "YouTube", **sp.PAGES}
+
+
+def test_the_text_for_youtube_comes_apart_as_it_was_put_together():
+    """The folder has one file for each field in YouTube Studio, so nobody copies a heading along."""
+    cfg, p = vp.settings(), vp.pack(open_points=["Is the outline free for everybody?"])
+    p["description"]["why"] += "\n\nTAGS and hashtags are two things.\nTITLE: not a heading either."          # words the user may write
+    text = rules.youtube_text(p, cfg, {"captions": "Lesson 01-01 - captions for upload.srt"})
+    parts = rules.youtube_parts("SYNTHETIC TEST MATERIAL. NOT FOR USE.\n\n\n" + text)
+    assert list(parts) == ["OPEN POINTS FOR YOU", *social.FIELDS]
+    assert parts["TITLE"] == p["title"] and parts["OTHER TITLES YOU CAN USE"].split("\n") == p["other_titles"]
+    assert parts["DESCRIPTION AND HASHTAGS"] == rules.description(p, cfg).strip() and "CHAPTERS" in parts["DESCRIPTION AND HASHTAGS"]
+    assert parts["TAGS"] == ", ".join(rules.tags(p, cfg)) and parts["COMMENT TO PIN"] == p["pinned_comment"]
+    assert parts["IN YOUTUBE STUDIO"].startswith("Category: Education\n") and parts["IN YOUTUBE STUDIO"].endswith(rules.MADE_WITH_AI)
+    assert rules.youtube_parts("Only a few words of my own.") == {}
+
+
+def _tube(plan, *without):
+    files = ["The four parts.mp4", "Thumbnail.jpg", "Captions.srt", *(f for f in social.FIELDS.values() if f not in without)]
+    return social.youtube_first(sp.settings(pages=TUBE), plan, files)
+
+
+def test_the_folder_says_where_the_video_stands_so_nobody_uploads_it_twice():
+    new = _tube(sp.plan(link=""))
+    assert "IT ISN'T ON YOUTUBE YET\n- Upload: The four parts.mp4\n- Title: Title.txt" in new and "YOUR COPY" not in new and "again" not in new
+    here = _tube(sp.plan())
+    assert "BUT NOT PUBLIC\n- Don't upload it again.\n- Watch it: " + sp.LINK in here and "- Upload:" not in here
+    assert "- Change it: https://studio.youtube.com/video/synthetic01/edit" in here and "TO MAKE IT PUBLIC\n- Open the second address, and choose what Settings.txt says." in here
+    assert "Not here" not in here and "write the comment in Comment to pin.txt" in here and "What you changed on YouTube yourself is not changed here." in here
+    out = _tube(sp.plan(public=True, thumbnail={"words": ["Blank", "*page?*"]}), "Tags.txt", "Comment to pin.txt", "Settings.txt")
+    assert "IT IS PUBLIC ON YOUTUBE" in out and "nothing left to do here" in out and "TO MAKE IT PUBLIC" not in out and "- Upload:" not in out
+    assert "drawn for your other pages" in out and "nobody wrote them for this video: Tags.txt, Comment to pin.txt, Settings.txt." in out and "pin it" not in out
+    late = _tube(sp.plan(wait="Post this when the page can be printed."))
+    assert late.split("\n")[1:5] == ["For: YouTube", "", "WAIT", "Post this when the page can be printed."] and "TO MAKE IT PUBLIC, LATER" in late
+
+
+@pytest.mark.parametrize("link, id_", [("https://youtu.be/dQw4w9WgX-Q", "dQw4w9WgX-Q"), ("https://www.youtube.com/watch?v=dQw4w9WgX-Q&t=3", "dQw4w9WgX-Q"),
+                                       ("https://www.youtube.com/shorts/dQw4w9WgX-Q", "dQw4w9WgX-Q"), ("https://www.example.org/video", ""), ("", "")])
+def test_the_address_in_youtube_studio(link, id_):
+    assert social.studio(link) == (f"https://studio.youtube.com/video/{id_}/edit" if id_ else "")
+
+
+def test_youtube_needs_no_posts_in_the_plan(check, monkeypatch):
+    cfg = sp.settings(pages=TUBE)
+    assert check(sp.plan(), cfg) == ([], [])
+    p = sp.plan()
+    p["pages"]["youtube"] = [{"use": "video", "title": "The whole lesson", "text": p["pages"]["linkedin"][1]["text"]}]
+    errors, _ = check(p, cfg)
+    assert errors == ["pages: YouTube needs no posts here; its folder is made from the full video and its visibility pack"]
+    monkeypatch.setattr(social, "_composed", lambda *a: None)
+    ws = SimpleNamespace(layout=SimpleNamespace(visibility=PLUGIN, rel=str))
+    assert set(social.skeleton(ws, cfg, ITEM)["pages"]) == set(sp.PAGES)
+
+
+def test_the_first_page_and_the_list_say_what_is_on_youtube(monkeypatch, tmp_path):
+    a, b = sp.plan(name="Lesson 05 - How to search", order=1), sp.plan(name="Lesson 06 - How to choose", order=2, public=True)
+    c, d = sp.plan(name="App video 10 - How to print", order=101, wait="Post this when the page can be printed."), sp.plan(name="App video 9 - How to add a school", order=102, link="")
+    cfg = sp.settings(pages=TUBE)
+    (tmp_path / "Social media/YouTube" / a["name"]).mkdir(parents=True)
+    (tmp_path / "Social media/YouTube" / a["name"] / "Title.txt").write_text("One search, 20 schools\n")
+    t = _start(monkeypatch, tmp_path, [a, b, d, c], cfg)
+    assert "Nothing here has been posted, except the full videos: 2 are on YouTube already, but not public. 1 is public." in t
+    assert "WHAT IS IN HERE\n\nYouTube/\nLinkedIn page/" in t and "In YouTube/ there is one folder for each full video" in t and "In each of the others there is one folder for each topic" in t
+    rows = (tmp_path / "Social media/YouTube" / social.VIDEOS_LIST).read_text()
+    assert "4 videos. 2 are on YouTube already, but not public. 1 is public. 1 is not on YouTube yet." in rows and "Your channel: https://www.youtube.com/@synthetic" in rows
+    assert f"Lesson 05 - How to search\n   Title: One search, 20 schools\n   Watch: {sp.LINK}\n   Change: {social.studio(sp.LINK)}\n   Not public yet\n" in rows
+    assert f"Lesson 06 - How to choose\n   Watch: {sp.LINK}\n   Change: {social.studio(sp.LINK)}\n   Public\n" in rows
+    assert rows.index("App video 9 - How to add a school\n   Not on YouTube yet") < rows.index("App video 10 - How to print (post later)"), "9 comes before 10"
+    t = _start(monkeypatch, tmp_path, [d], cfg)
+    assert "Nothing here has been posted.\n" in t, "nothing is on YouTube"
+    assert "YouTube/" not in _start(monkeypatch, tmp_path, [a], sp.settings())
+
+
 # ---------------------------------------------------------------- the first page of all
 
 def _start(monkeypatch, tmp_path, plans, cfg):
@@ -274,7 +349,7 @@ def test_wrong_settings_are_named(social_, says):
 
 
 def test_the_settings_know_the_pages_the_folders_know():
-    assert set(config.SOCIAL_PAGES) == set(social.USES) <= set(rules.NETWORKS)
+    assert set(config.SOCIAL_PAGES) - {social.YOUTUBE} == set(social.USES) <= set(rules.NETWORKS)
     assert not config._visibility_problems(sp.settings(social={"first_week": "2027-01-04"})["visibility"])
 
 

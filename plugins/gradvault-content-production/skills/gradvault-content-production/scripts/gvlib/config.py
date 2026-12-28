@@ -207,7 +207,7 @@ def problems(cfg: Dict[str, Any]) -> List[str]:
 VISIBILITY_NETWORKS = ("youtube", "community", "instagram", "tiktok", "facebook", "linkedin", "x", "threads", "whatsapp",
                        "pinterest", "reddit", "bluesky")
 # The pages that can get a folder with everything to post (social.USES says what each one takes).
-SOCIAL_PAGES = ("linkedin", "threads", "x", "instagram", "tiktok", "whatsapp", "facebook", "community")
+SOCIAL_PAGES = ("youtube", "linkedin", "threads", "x", "instagram", "tiktok", "whatsapp", "facebook", "community")
 INVITE = re.compile(r"chat\.whatsapp\.com|t\.me/(?:\+|joinchat)|discord\.gg|discord\.com/invite", re.I)
 
 

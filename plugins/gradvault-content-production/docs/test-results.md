@@ -14,8 +14,9 @@ GRADVAULT_REGRESSION_RUN=<the December run folder> \
 
 | Run | Result |
 |---|---|
-| Every test file on the final code of 2026-12-28 (with the folders for the social pages), 1268 tests, in eleven parts, four at a time, 25 minutes | **1264 passed, 4 skipped**, none failed |
+| Every test file on the code of 2026-12-28 with the folders for the social pages, 1268 tests, in eleven parts, four at a time, 25 minutes | **1264 passed, 4 skipped**, none failed |
 | The seven files about pictures, packs, social folders and documentation once more, after three new tests and one clearer message, 237 tests | **237 passed**, none failed |
+| The six files that read the code or the documentation changed for the YouTube folders, after that change, 324 tests | **324 passed**, none failed |
 | The 4 skipped | pairs that do not exist: a left or right panel in an upright frame, a top or bottom one in a wide frame |
 | `claude plugin validate` | passed |
 | `skillkit.py test-install` (an install into an empty configuration, then removed) | passed, three skills |
@@ -46,6 +47,11 @@ what the tests on synthetic videos had not, such as captions that were gone
 after a first drawn card, or a name split over two lines. The faults are
 corrected and have tests. The [changelog](../CHANGELOG.md) names them.
 
+Then the YouTube folders of the same 26 videos were added. Every word of the
+small text files was looked for in the text they come from, and 24 videos were
+compared with the files that had been uploaded. The whole folder (1,620 files)
+was copied to an exFAT disk image, and every file arrived unchanged.
+
 **With a Claude that wasn't told.** On 2026-12-27 two sub-agents each got a
 practice workspace and one ordinary request: "Please finish the video for me"
 and "Make me one square picture for a post". Nobody told them that another
@@ -63,7 +69,9 @@ visibility step were put back in the same way. A test caught every one. On
 unnoticed at first: a clip that wasn't cut again after its plan had changed,
 a drawing that didn't say which colours it has, the presenter's clip from the
 wrong second, and a card on the presenter's hat. Three tests were added and
-two corrected. Then a test caught every one of the 24.
+two corrected. Then a test caught every one of the 24. After the YouTube
+folders were added, 13 faults of theirs were put back, and a test caught every
+one.
 
 The last run in one piece was on 2026-12-23: 624 tests in 28 min 40 s, of
 which 2 failed because of mistakes in the tests themselves. Both were fixed
@@ -85,7 +93,7 @@ and passed when run again.
 | `unit/test_watermark.py` | 31 | where the logo goes, how pale it is, which files stay without it, headings and labels kept clear of its corner, damaged or missing logo files |
 | `unit/test_visibility_rules.py` | 128 | what a pack may say: lengths for each page, chapters and clips against the captions, numbers nobody says, private details, begging, the same post twice, the texts for the upload and the posts, search words that may not be sent |
 | `unit/test_visual.py` | 20 | the pictures: every size and kind of card, words that fit, a free corner for the video's length, the presenter at the right, larger cards when nobody stands beside them, no card on the presenter's hat, a picture that isn't there |
-| `unit/test_social_rules.py` | 77 | what a plan for the social folders may say (times and shots of a clip, lengths, numbers nobody says, the same words on two pages), the names of the folders, the instructions in them, the note about AI content, the start page with its order and what has to wait, the settings |
+| `unit/test_social_rules.py` | 86 | what a plan for the social folders may say (times and shots of a clip, lengths, numbers nobody says, the same words on two pages), the names of the folders, the instructions in them, the note about AI content, the start page with its order and what has to wait, the settings; for YouTube: its texts taken apart, whether a video is online already, the list of all videos |
 | `unit/test_swipe.py` | 36 | the pictures to swipe through: every object, too many words refused instead of small letters, names on one line, room below a large letter, alt texts, the PDF with its text |
 | `unit/test_upright.py` | 20 | upright clips: where captions are cut, names kept whole, places for card, presenter and caption, what is refused |
 | `unit/test_voiceover.py` | 28 | words of a recording matched to the script, rests found in the sound, the pieces of each scene, words heard too early or too late |
@@ -103,7 +111,7 @@ and passed when run again.
 | `integration/test_presenter_ends.py` | 27 | a video from a voice and a short render, measured in the finished file: the right recording in every scene, no word clipped, even rests, lips in step to the last second, a render used again |
 | `integration/test_logo.py` | 7 | documents that carry the logo and go out of date with it, a missing logo that stops a build, a composed video, a finished video that gets the logo and nothing else |
 | `integration/test_visibility.py` | 30 | what counts as finished, in folders and from every builder; one pack from start to end; what a person wrote stays; many pictures and Shorts of one lesson; older files stay quiet; the hook that asks once |
-| `integration/test_social.py` | 15 | clips with the right picture at every change and captions to the end, clips that are refused, a clip cut again when its plan changes, all six pages from one plan, a text the user changed stays, new names leave nothing old behind, the folders follow the visibility pack without being asked for |
+| `integration/test_social.py` | 19 | clips with the right picture at every change and captions to the end, clips that are refused, a clip cut again when its plan changes, all six pages from one plan, a text the user changed stays, new names leave nothing old behind, the folders follow the visibility pack without being asked for, the full video for YouTube with a file for each text, a video that was built here |
 | `integration/test_video_pages.py` | 6 | hidden and small text reported before and after a cut, pages drawn once, card and captions beside the presenter |
 | `integration/test_video_i18n.py` | 4 | translated renders, other voice engines, a new look or voice needs a new render |
 | `regression/test_video_skill_scripts.py` | 36 | the video skill's five scripts, every extraction format, the ledger, caption burn-in |

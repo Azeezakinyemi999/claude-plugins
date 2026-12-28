@@ -625,6 +625,12 @@ def _open(pack: Dict[str, Any]) -> str:
     return _block("OPEN POINTS FOR YOU", "\n".join("- " + x for x in rows)) if rows else ""
 
 
+KIDS = "Made for kids: say what is true. For students and adults it is \"No\""
+MADE_WITH_AI = "Altered or synthetic content: Yes, because the presenter looks real and is an AI avatar"
+_HEADING = re.compile(r"^(OPEN POINTS FOR YOU|TITLE|OTHER TITLES YOU CAN USE|DESCRIPTION AND HASHTAGS|TAGS|COMMENT TO PIN|IN YOUTUBE STUDIO)"
+                      r"(?:, AFTER THE UPLOAD| \([^)\n]*\))?[ \t]*$", re.M)
+
+
 def youtube_text(pack: Dict[str, Any], cfg: Dict[str, Any], files: Dict[str, str]) -> str:
     """Everything for the upload, in the order YouTube Studio asks for it."""
     from .langsupport import name_of
@@ -646,15 +652,21 @@ def youtube_text(pack: Dict[str, Any], cfg: Dict[str, Any], files: Dict[str, str
         rows.append(f"Later: when \"{nxt['title']}\" is public, add WATCH NEXT with its title and address to the description")
     rows += [f"Card at {c['at']}, when both videos are public: {(c['to'] + ', ') if c.get('to') else ''}{c['title']}"
              for c in pack.get("cards", [])]
-    rows += ["Made for kids: say what is true. For students and adults it is \"No\""]
+    rows.append(KIDS)
     if pack.get("ai_presenter"):
-        rows.append("Altered or synthetic content: Yes, because the presenter looks real and is an AI avatar")
+        rows.append(MADE_WITH_AI)
     ts = tags(pack, cfg) if not short else []
     return _join([
         _open(pack), _block("TITLE", pack["title"]), _block("OTHER TITLES YOU CAN USE", "\n".join(pack["other_titles"])),
         _block("DESCRIPTION AND HASHTAGS", description(pack, cfg)), _block("TAGS", ", ".join(ts)) if ts else "",
         _block("COMMENT TO PIN (when the video is public)", pack["pinned_comment"]) if pack.get("pinned_comment") else "",
         _block("IN YOUTUBE STUDIO, AFTER THE UPLOAD", "\n".join(rows))])
+
+
+def youtube_parts(text: str) -> Dict[str, str]:
+    """That text taken apart again: {heading: what stands below it}."""
+    found = list(_HEADING.finditer(text))
+    return {m.group(1): text[m.end():n.start() if n else None].strip() for m, n in zip(found, [*found[1:], None])}
 
 
 def _post_blocks(pack: Dict[str, Any], cfg: Dict[str, Any]) -> List[str]:

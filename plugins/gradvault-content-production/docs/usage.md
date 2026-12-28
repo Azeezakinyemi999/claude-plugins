@@ -314,6 +314,7 @@ first_week = "2027-02-01"           # the Monday of the first lesson; "" for no 
 others = "The other videos"         # their heading in START HERE.txt
 
 [visibility.social.pages]
+youtube = "YouTube"                 # the full videos, each with its picture, captions and texts
 instagram = "Instagram"             # page = the name of its folder
 linkedin = "LinkedIn page"
 ```

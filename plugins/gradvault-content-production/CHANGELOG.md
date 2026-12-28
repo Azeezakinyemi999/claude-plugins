@@ -10,6 +10,17 @@
   plan for each video, checked against what is said in it. Nothing is posted.
   New: `gv.py social`, `references/social-folders.md` in the visibility skill.
   The user asked for this on 2026-12-27.
+- **YouTube is in those folders too.** With `youtube` in
+  `[visibility.social.pages]`, every full video gets a folder with the video,
+  its picture, its captions and one file for each text. It says whether the
+  video is on YouTube already, so nobody uploads it twice, and
+  `0 - All videos and links.txt` has every title and address. The user asked
+  for everything in one place on 2026-12-28.
+- Corrected: a video that was built here got no folders, because its picture
+  was looked for beside the build and not beside the finished copy. Its file
+  now has the clear name in the folders too. The folders are due again when a
+  page is added or its folder is renamed, and when the pack gets another
+  picture or title. Every text in them can be read by whoever gets a copy.
 - New in the visibility skill: what each page asks for when content was made
   with AI (`references/accounts.md`), with the sources.
 - Corrected while the first 26 videos were made: a clip that began with a

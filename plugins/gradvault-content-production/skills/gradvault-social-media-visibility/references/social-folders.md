@@ -13,6 +13,11 @@ Social media/
       1 - Reel - Asking isn't enough/           the clip, Cover.jpg, Text to paste.txt
       2 - Swipe post - Two dates to write down/ Slide 1.jpg …, Alt texts.txt, Text to paste.txt
   LinkedIn page/ …
+  YouTube/
+    0 - All videos and links.txt
+    Lesson 05 - How to ask for a deadline extension/
+      0 - Read this first.txt         is it on YouTube already, and what is left to do
+      the full video, Thumbnail.jpg, Captions.srt, and one file for each text
 ```
 
 **When.** `[visibility.social.pages]` in `gradvault.toml` names the pages.
@@ -26,6 +31,7 @@ Older videos get them when the user asks.
 - [Slides to swipe](#slides-to-swipe)
 - [The question](#the-question)
 - [Which page gets what](#which-page-gets-what)
+- [YouTube](#youtube)
 - [The label for AI content](#the-label-for-ai-content)
 - [What to look for](#what-to-look-for)
 - [Changing something later](#changing-something-later)
@@ -182,6 +188,21 @@ story with room for the sticker.
   When only the voice can be heard, it says that about the voice.
 - Links work on some pages only. On Instagram and TikTok say where the link
   is: in the bio.
+
+## YouTube
+
+`youtube` in `[visibility.social.pages]` gives every full video a folder, so
+the user has everything in one place. The plan has no posts for it. The
+folder comes from the finished video and its visibility pack: build the pack
+first.
+
+- One file for each field in YouTube Studio: `Title.txt`, `Other titles.txt`,
+  `Description.txt`, `Tags.txt`, `Comment to pin.txt`, `Settings.txt`.
+- Keep `link` and `public` in the plan true. `0 - Read this first.txt` and
+  START HERE.txt take from them whether the video is on YouTube already.
+  A wrong one makes the user upload it twice.
+- After another title or picture in the pack, `gv.py social list` says
+  `changed`: build again.
 
 ## The label for AI content
 

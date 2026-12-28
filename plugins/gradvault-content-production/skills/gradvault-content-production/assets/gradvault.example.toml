@@ -97,7 +97,8 @@ first_week = ""                    # the Monday the first lesson goes out, e.g. 
 others = "The other videos"        # the heading there for videos that are no lessons
 
 [visibility.social.pages]          # page = the name of its folder. Empty: no such folders.
-                                   # linkedin, threads, x, instagram, tiktok, whatsapp, facebook, community (YouTube)
+                                   # linkedin, threads, x, instagram, tiktok, whatsapp, facebook, community (YouTube),
+                                   # youtube (no posts: the full videos with all their texts)
 # instagram = "Instagram"
 # linkedin = "LinkedIn page"
 

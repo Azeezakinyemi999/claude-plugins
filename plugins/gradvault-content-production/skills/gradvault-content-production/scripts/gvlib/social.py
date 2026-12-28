@@ -6,6 +6,8 @@ for each topic, and in that one for each post, with everything it needs.
         0 - Read this first.txt
         1 - Reel - Asking isn't enough/   the clip, its cover, Text to paste.txt
         2 - Swipe post - Two dates to write down/   Slide 1.jpg …, Text to paste.txt
+  <…>/YouTube/Lesson 05 - How to ask for a deadline extension/
+        the full video, its picture and captions, and every text for it
 
 One plan (visibility/social/<item>.json, schemas/social.schema.json) holds
 every word, the parts to cut and what each slide shows. From it come the
@@ -31,6 +33,10 @@ from . import visibility_rules as rules
 from .visibility import Item, VisibilityError
 from .manifest import Workspace
 
+YOUTUBE = "youtube"                 # its folders hold the full videos, with what their visibility packs made; a plan has no posts for it
+FIELDS = {"TITLE": "Title.txt", "OTHER TITLES YOU CAN USE": "Other titles.txt", "DESCRIPTION AND HASHTAGS": "Description.txt", "TAGS": "Tags.txt",
+          "COMMENT TO PIN": "Comment to pin.txt", "IN YOUTUBE STUDIO": "Settings.txt"}
+VIDEOS_LIST = "0 - All videos and links.txt"
 # What a page can take, in the words of a plan's "use".
 USES: Dict[str, Tuple[str, ...]] = {
     "linkedin": ("swipe", "slide", "video", "clip", "thumbnail", "text"),
@@ -134,7 +140,7 @@ def skeleton(ws: Workspace, cfg: Dict[str, Any], it: Item) -> Dict[str, Any]:
         "swipe": {"title": "TODO", "words": ["TODO"], "line": "TODO", "slides": [{"head": "TODO", "text": "TODO"} for _ in range(4)],
                   "end": {"words": ["TODO"], "ask": "TODO"}},
         "question": {"text": "TODO", "answers": ["TODO", "TODO"]},
-        "pages": {n: [{"use": USES[n][0] + (" 1" if USES[n][0] in ("clip", "slide") else ""), "title": "TODO", "text": "TODO"}] for n in pages(cfg)}}
+        "pages": {n: [{"use": USES[n][0] + (" 1" if USES[n][0] in ("clip", "slide") else ""), "title": "TODO", "text": "TODO"}] for n in pages(cfg) if n != YOUTUBE}}
 
 
 # ---------------------------------------------------------------- the checks
@@ -204,7 +210,7 @@ def check(ws: Workspace, cfg: Dict[str, Any], plan: Dict[str, Any], it: Item) ->
         if q.get("why"):
             text("question, why", q["why"])
     _pages(out, plan, cfg, facts, text, name)
-    rows = [(n, "\n".join(texts_of(p))) for n, ps in plan["pages"].items() for p in ps]
+    rows = [(n, "\n".join(texts_of(p))) for n, ps in plan["pages"].items() if n in rules.NETWORKS for p in ps]
     for i, (a, x) in enumerate(rows):
         for b, y in rows[i + 1:]:
             if min(len(rules.words(x)), len(rules.words(y))) >= 12 and similarity(shingles(x, 4), shingles(y, 4))[1] >= 0.7:
@@ -260,8 +266,11 @@ def swipe_words(o: Optional[Dict[str, Any]]) -> List[str]:
 def _pages(out: Any, plan: Dict[str, Any], cfg: Dict[str, Any], facts: rules.Facts, text: Callable[[str, str], None], name: Callable[[str, str], None]) -> None:
     on, own = pages(cfg), rules.brand_hashtag(cfg)
     for n in on:
-        out.no(plan["pages"].get(n), f"pages: nothing for {rules.NETWORKS[n].label}")
+        out.no(n == YOUTUBE or plan["pages"].get(n), f"pages: nothing for {rules.NETWORKS[n].label if n in rules.NETWORKS else n}")
     for n, ps in plan["pages"].items():
+        if n == YOUTUBE:
+            out.errors.append("pages: YouTube needs no posts here; its folder is made from the full video and its visibility pack")
+            continue
         if n not in USES or n not in on:
             out.errors.append(f"pages: {n!r} is not in visibility.social.pages")
             continue
@@ -560,14 +569,11 @@ def tree(ws: Workspace, cfg: Dict[str, Any], plan: Dict[str, Any], it: Item, mad
                 if page not in NO_ALT:
                     mine["Alt text.txt"] = alts[k - 1] + "\n"
             elif kind == "thumbnail":
-                mine["Picture.jpg"] = made.get("thumbnail") or _thumbnail(ws, plan, it)
+                mine["Picture.jpg"] = made.get("thumbnail") or _thumbnail(ws, cfg, plan, it)
                 if p.get("alt") and page not in NO_ALT:
                     mine["Alt text.txt"] = p["alt"] + "\n"
             elif kind == "video":
-                mine[it.files[0].name] = it.files[0]
-                if it.captions:
-                    mine["Captions.srt"] = it.captions
-                mine["Thumbnail.jpg"] = made.get("thumbnail") or _thumbnail(ws, plan, it)
+                mine.update(_full_video(ws, cfg, plan, it, made))
             elif kind == "story":
                 mine["Question.jpg"] = made["question"]
                 mine["Words for the sticker.txt"] = _sticker(q)
@@ -583,7 +589,81 @@ def tree(ws: Workspace, cfg: Dict[str, Any], plan: Dict[str, Any], it: Item, mad
             out.update({f"{d}/{f}": v for f, v in mine.items()})
             rows.append((post_name(cfg, plan, page, i, p), p, list(mine)))
         out[f"{base}/0 - Read this first.txt"] = read_first(cfg, plan, page, rows)
+    if YOUTUBE in pages(cfg):
+        base = f"{pages(cfg)[YOUTUBE]}/{topic_name(plan)}"
+        out.update({f"{base}/{f}": v for f, v in youtube(ws, cfg, plan, it, made).items()})
     return out
+
+
+def _full_video(ws: Workspace, cfg: Dict[str, Any], plan: Dict[str, Any], it: Item, made: Dict[str, Any]) -> Dict[str, Path]:
+    """The wide video under its clear name, its captions and its picture."""
+    out = {f"{plan['name']}{it.files[0].suffix.lower()}": it.files[0], "Thumbnail.jpg": made.get("thumbnail") or _thumbnail(ws, cfg, plan, it)}
+    return {**out, "Captions.srt": it.captions} if it.captions else out
+
+
+# ---------------------------------------------------------------- YouTube
+
+def youtube(ws: Workspace, cfg: Dict[str, Any], plan: Dict[str, Any], it: Item, made: Dict[str, Any]) -> Dict[str, Any]:
+    """{file name: a file to copy, or a text to write} for the full video:
+    one file for each field in YouTube Studio."""
+    src = _beside(ws, cfg, it, vis.TEXTS["video"])
+    parts = rules.youtube_parts(src.read_text(encoding="utf-8-sig")) if src else {}
+    if not (parts.get("TITLE") and parts.get("DESCRIPTION AND HASHTAGS")):
+        raise VisibilityError(f"YouTube: {f'{src.name} has no TITLE or no DESCRIPTION AND HASHTAGS' if src else f'there are no texts for {it.name}'}; "
+                              "build its visibility pack first")
+    if parts.get("IN YOUTUBE STUDIO"):
+        rows = re.sub(r"(?m)^Subtitles: .*$", "Subtitles: Captions.srt", parts["IN YOUTUBE STUDIO"]).splitlines()
+        for row in (rules.KIDS, rules.MADE_WITH_AI if "AI avatar" in parts["DESCRIPTION AND HASHTAGS"] else ""):    # packs from before had no such lines
+            rows += [row] if row and not any(r.startswith(row.split(":")[0]) for r in rows) else []
+        parts["IN YOUTUBE STUDIO"] = "\n".join(rows)
+    out: Dict[str, Any] = {**_full_video(ws, cfg, plan, it, made), **{f: parts[h] + "\n" for h, f in FIELDS.items() if parts.get(h)}}
+    return {"0 - Read this first.txt": youtube_first(cfg, plan, list(out), parts.get("OPEN POINTS FOR YOU", "")), **out}
+
+
+def studio(link: str) -> str:
+    """Where a video is changed in YouTube Studio."""
+    m = re.search(r"(?:youtu\.be/|/shorts/|[?&]v=)([\w-]{11})(?![\w-])", link or "")
+    return f"https://studio.youtube.com/video/{m.group(1)}/edit" if m else ""
+
+
+def youtube_first(cfg: Dict[str, Any], plan: Dict[str, Any], files: Sequence[str], points: str = "") -> str:
+    """Where the full video stands, and what is left to do."""
+    link, video = plan.get("link", ""), next(f for f in files if Path(f).suffix.lower() in vis.VIDEOS)
+    out = [plan["name"].upper(), f"For: {pages(cfg)[YOUTUBE]}", ""]
+    if plan.get("wait"):
+        out += ["WAIT", plan["wait"], ""]
+    if points:
+        out += ["OPEN POINTS FOR YOU", points, ""]
+    pin = ["When it is public, write the comment in Comment to pin.txt below the video, and pin it."] if "Comment to pin.txt" in files else []
+    if not link:
+        steps = [f"Upload: {video}", "Title: Title.txt" + (". There are more to choose from in Other titles.txt." if "Other titles.txt" in files else ""),
+                 "Description, with the hashtags at its end: Description.txt", "Picture for the video (thumbnail): Thumbnail.jpg",
+                 *(["Tags: Tags.txt"] if "Tags.txt" in files else []), *(["Everything else you choose: Settings.txt"] if "Settings.txt" in files else []), *pin]
+        return "\n".join([*out, "IT ISN'T ON YOUTUBE YET", *(f"- {x}" for x in steps)]) + "\n"
+    if plan.get("public"):
+        out += ["IT IS PUBLIC ON YOUTUBE", f"- Watch it: {link}", "- Don't upload it again. There is nothing left to do here."]
+    else:
+        change = studio(link)
+        out += ["IT IS ON YOUTUBE ALREADY, BUT NOT PUBLIC", "- Don't upload it again.", f"- Watch it: {link} (a private video opens only when you are signed in)",
+                *([f"- Change it: {change}"] if change else []), "", f"TO MAKE IT PUBLIC{', LATER' if plan.get('wait') else ''}",
+                f"- Open {'the second address' if change else 'it in YouTube Studio'}{', and choose what Settings.txt says' if 'Settings.txt' in files else ''}.",
+                "- Visibility: Public.", *(f"- {x}" for x in pin)]
+    out += ["", "YOUR COPY", "- The other files are the full video, its captions, its picture and its texts.",
+            "- What you changed on YouTube yourself is not changed here."]
+    if isinstance(plan.get("thumbnail"), dict):
+        out.append("- Thumbnail.jpg was drawn for your other pages. YouTube may show another picture.")
+    gone = [f for f in FIELDS.values() if f not in files]
+    if gone:
+        out.append(f"- Not here, because nobody wrote them for this video: {', '.join(gone)}.")
+    return "\n".join(out) + "\n"
+
+
+def _beside(ws: Workspace, cfg: Dict[str, Any], it: Item, what: str) -> Optional[Path]:
+    """A file of its visibility pack, by the end of its name ("thumbnail.jpg").
+    The pack of a video that was built here lies beside its finished copy."""
+    rows = [ws.layout.abs(f) for f in it.record.get("files", {}) if f.endswith(f" - {what}")]
+    rows.append(it.files[0].parent / f"{vis.head(it, it.name, cfg['languages']['default'])} - {what}")
+    return next((p for p in rows if p.is_file()), None)
 
 
 def _sticker(q: Dict[str, Any]) -> str:
@@ -593,14 +673,14 @@ def _sticker(q: Dict[str, Any]) -> str:
     return "\n".join(out).rstrip() + "\n"
 
 
-def _thumbnail(ws: Workspace, plan: Dict[str, Any], it: Item) -> Path:
+def _thumbnail(ws: Workspace, cfg: Dict[str, Any], plan: Dict[str, Any], it: Item) -> Path:
     if plan.get("thumbnail"):
         p = ws.root / plan["thumbnail"]
         if not p.is_file():
             raise VisibilityError(f"thumbnail: {plan['thumbnail']} is not there")
         return p
-    p = it.files[0].parent / f"{vis.label(it.name)} - thumbnail.jpg"
-    if p.is_file():
+    p = _beside(ws, cfg, it, "thumbnail.jpg")
+    if p:
         return p
     raise VisibilityError(f"there is no thumbnail of {it.name}; build its visibility pack first, name a picture in \"thumbnail\", or give its words there")
 
@@ -619,13 +699,13 @@ def clone(src: Path, to: Path) -> None:
     part.replace(to)
 
 
-def _needs(plan: Dict[str, Any]) -> Dict[str, Any]:
+def _needs(plan: Dict[str, Any], on: Iterable[str] = ()) -> Dict[str, Any]:
     use = [(n, *_use(p)) for n, ps in plan["pages"].items() for p in ps]
     return {"clips": sorted({k for _, kind, k in use if kind == "clip"}), "slide": any(kind == "slide" or kind == "swipe" and n != "tiktok" for n, kind, _ in use),
             "tall": any(kind == "swipe" and n == "tiktok" for n, kind, _ in use), "question": any(kind == "story" for _, kind, _ in use),
             "pdf": any(kind == "swipe" and n == "linkedin" for n, kind, _ in use),
             "cover": sorted({k for n, kind, k in use if kind == "clip" and n in ("instagram", "tiktok")}),
-            "thumbnail": any(kind in ("thumbnail", "video") for _, kind, _ in use)}
+            "thumbnail": YOUTUBE in on or any(kind in ("thumbnail", "video") for _, kind, _ in use)}
 
 
 def build(ws: Workspace, cfg: Dict[str, Any], plan: Dict[str, Any], it: Item, *, force: bool = False, pictures_only: bool = False) -> Dict[str, Any]:
@@ -634,7 +714,7 @@ def build(ws: Workspace, cfg: Dict[str, Any], plan: Dict[str, Any], it: Item, *,
     errors, warnings = check(ws, cfg, plan, it)
     if errors:
         raise VisibilityError("the plan is not ready:\n  - " + "\n  - ".join(errors))
-    out, need = made_dir(ws, it), _needs(plan)
+    out, need = made_dir(ws, it), _needs(plan, pages(cfg))
     out.mkdir(parents=True, exist_ok=True)
     made = make_pictures(ws, cfg, plan, it, need, out)
     sw = full_swipe(cfg, plan)
@@ -666,7 +746,7 @@ def build(ws: Workspace, cfg: Dict[str, Any], plan: Dict[str, Any], it: Item, *,
         if isinstance(v, Path):
             clone(v, p)
         else:
-            jsonio.write_text(p, v)
+            _write(p, v)
     left = []
     for rel, sha in mine.items():                       # its own files from before, under names that are no longer used
         p = root / rel
@@ -679,11 +759,20 @@ def build(ws: Workspace, cfg: Dict[str, Any], plan: Dict[str, Any], it: Item, *,
     if left:
         res["warnings"].append("changed by hand, and no longer part of the plan: " + ", ".join(left))
     jsonio.write_json(plan_path(ws, it), plan)
+    near = [_beside(ws, cfg, it, vis.TEXTS["video"])] if YOUTUBE in pages(cfg) else []
+    near += [_beside(ws, cfg, it, "thumbnail.jpg")] if need["thumbnail"] and not plan.get("thumbnail") else []
     jsonio.write_json(book, {"item": it.key, "at": jsonio.now(), "basis": it.basis, "plan_sha256": jsonio.sha256_json(plan),
+                             "beside": {ws.layout.rel(p): jsonio.sha256_file(p) for p in near if p},
                              "clips": {str(n): r["seconds"] for n, r in clips.items()}, "files": new})
     start_here(ws, cfg)
     ws.event("social", item=it.key, status="built", files=len(new))
     return {**res, "action": "built", "files": sorted(new), "folder": ws.layout.rel(root)}
+
+
+def _write(p: Path, text: str) -> None:
+    """A text everybody can open who gets the folder, on another disk too."""
+    jsonio.write_text(p, text)
+    os.chmod(p, 0o644)
 
 
 def _tidy(d: Path, root: Path) -> None:
@@ -740,12 +829,48 @@ def _day(first: dt.date, week: int) -> str:
     return f"{d.day} {d:%B %Y}"
 
 
+def _online(rows: Sequence[Dict[str, Any]]) -> str:
+    """'24 are on YouTube already, but not public. 2 are public.'"""
+    up = [p for p in rows if p.get("link")]
+    seen = sum(bool(p.get("public")) for p in up)
+    said = ((len(up) - seen, "on YouTube already, but not public"), (seen, "public"), (len(rows) - len(up), "not on YouTube yet"))
+    return " ".join(f"{n} {'is' if n == 1 else 'are'} {what}." for n, what in said if n)
+
+
+def _in_turn(name: str) -> List[Any]:
+    """Sorts "App video 9" before "App video 10"."""
+    return [int(x) if x.isdigit() else x.lower() for x in re.split(r"(\d+)", name)]
+
+
+def videos_list(ws: Workspace, cfg: Dict[str, Any], rows: Sequence[Dict[str, Any]]) -> Path:
+    """Every full video with its title and its addresses, by number."""
+    v, here = cfg["visibility"], folder(ws, cfg) / pages(cfg)[YOUTUBE]
+    out = ["ALL VIDEOS AND LINKS", "", *([f"Your channel: {v['channel']}"] if v["channel"] else []),
+           *(f"Playlist \"{k}\": {u}" for k, u in v["playlists"].items() if u), "", f"{len(rows)} video{'s' if len(rows) != 1 else ''}. {_online(rows)}"]
+    for mine, title in (([p for p in rows if is_lesson(cfg, p)], "The lessons"), ([p for p in rows if not is_lesson(cfg, p)], v["social"]["others"])):
+        out += ["", "", title.upper()] if mine else []
+        for p in sorted(mine, key=lambda p: _in_turn(p["name"])):
+            t, link = here / topic_name(p) / FIELDS["TITLE"], p.get("link", "")
+            out += ["", topic_name(p), *([f"   Title: {t.read_text(encoding='utf-8').strip()}"] if t.is_file() else [])]
+            out += [f"   Watch: {link}", *([f"   Change: {studio(link)}"] if studio(link) else []), f"   {'Public' if p.get('public') else 'Not public yet'}"] if link else \
+                   ["   Not on YouTube yet"]
+    _write(here / VIDEOS_LIST, "\n".join(out) + "\n")
+    return here / VIDEOS_LIST
+
+
 def start_here(ws: Workspace, cfg: Dict[str, Any]) -> Path:
     s, rows, on = cfg["visibility"]["social"], plans(ws), pages(cfg)
     first = dt.date.fromisoformat(s["first_week"]) if s["first_week"] else None
-    out = ["START HERE", "", "Everything for your social pages. You do the posting. Nothing here has been posted.", "",
-           "", "WHAT IS IN HERE", "", *(f"{v}/" for v in on.values()),
-           "", "In each of them there is one folder for each topic, and in that one numbered folder for each post.",
+    tube = on.get(YOUTUBE)
+    up = [p for p in rows if p.get("link")] if tube else []
+    if tube:
+        videos_list(ws, cfg, rows)
+    out = ["START HERE", "", f"Everything for your {'YouTube channel and your ' if tube else ''}social pages. You do the posting. Nothing here has been posted"
+           + (f", except the full videos: {_online(up)}" if up else "."), "",
+           "", "WHAT IS IN HERE", "", *(f"{v}/" for v in on.values()), "",
+           *([f"In {tube}/ there is one folder for each full video: the video, its captions, its picture, and a file for each text. Its \"0 - Read this first.txt\" "
+              f"says if it is on YouTube already, and how to make it public. \"{VIDEOS_LIST}\" has every title and address."] if tube else []),
+           f"In each of {'the others' if tube else 'them'} there is one folder for each topic, and in that one numbered folder for each post.",
            "A post's folder has everything it needs: the clip or the pictures, and the text to paste.",
            "", "", "HOW TO POST", "", "1. Open the page, then the topic.", "2. Read \"0 - Read this first.txt\".",
            "3. Open the numbered folder. Upload what is in it, and paste the text.", ""]
@@ -785,7 +910,7 @@ def start_here(ws: Workspace, cfg: Dict[str, Any]) -> Path:
         for why in dict.fromkeys(p["wait"] for p in later):
             out += [*(p["name"] for p in later if p["wait"] == why), "   " + why, ""]
     p = folder(ws, cfg) / "START HERE.txt"
-    jsonio.write_text(p, re.sub(r"\n{4,}", "\n\n\n", "\n".join(out)).rstrip() + "\n")
+    _write(p, re.sub(r"\n{4,}", "\n\n\n", "\n".join(out)).rstrip() + "\n")
     return p
 
 
@@ -798,7 +923,8 @@ def state(ws: Workspace, cfg: Dict[str, Any], it: Item) -> str:
     if book.get("basis") != it.basis:
         return "outdated"
     plan = jsonio.read_json(plan_path(ws, it))
-    return "ready" if plan is not None and jsonio.sha256_json(plan) == book.get("plan_sha256") else "changed"
+    same = plan is not None and jsonio.sha256_json(plan) == book.get("plan_sha256") and {f.split("/")[0] for f in book["files"]} == set(pages(cfg).values())
+    return "ready" if same and all(jsonio.sha256_file(p) == sha for f, sha in book.get("beside", {}).items() if (p := ws.layout.abs(f)).is_file()) else "changed"
 
 
 def rows(ws: Workspace, cfg: Dict[str, Any]) -> List[Tuple[Item, str]]:
