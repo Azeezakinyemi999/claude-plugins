@@ -197,6 +197,7 @@
     }
   ],
   "renames": {
-    "claude-seo": "seo-analysis"
+    "claude-seo": "seo-analysis",
+    "gradvault-video-production": "gradvault-content-production"
   }
 }
