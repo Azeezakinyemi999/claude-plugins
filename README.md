@@ -11,7 +11,7 @@ building more skills like them.
 | [learning-strategy](plugins/learning-strategy/skills/learning-strategy/SKILL.md) | Tutors you through learning any topic with ten study strategies (ELI5, 80/20, mind map, schematic, first principles, Socratic questioning, Feynman technique, visual study guide, quiz me, sticky notes), one at a time or as a ten-step sequence that ends in spaced review. |
 | [research-plots](plugins/research-plots/skills/research-plots/SKILL.md) | House style for every data figure: white background, black text, thick black frame and lines, large fonts, a few colour-blind-safe Okabe-Ito colours that keep one meaning across a project, labels next to the data instead of legends, real data only, and PDF plus 600 dpi PNG at final print size. |
 | [publishable-units](plugins/publishable-units/skills/publishable-units/SKILL.md) | Plans how many papers a research project can honestly support, at any stage from an idea to complete results: a verified literature map, a publication plan with claim-to-evidence tables and a paper-count verdict, an independent critique, then a work folder of task cards for each approved paper, kept current as results arrive. |
-| [claude-seo](https://github.com/Azeezakinyemi999/claude-seo) | SEO analysis by AgriciDaniel (MIT license), listed here from a fork: 29 sub-skills and 20 sub-agents for technical SEO, content quality, schema, Core Web Vitals, local SEO, backlinks, AI search and Google APIs. It installs PreToolUse hooks that run Python; some optional extensions need API keys. |
+| [seo-analysis](https://github.com/Azeezakinyemi999/claude-seo) | SEO analysis by AgriciDaniel (MIT license), listed here from a fork of claude-seo, so its skills start with `/claude-seo:`: 29 sub-skills and 20 sub-agents for technical SEO, content quality, schema, Core Web Vitals, local SEO, backlinks, AI search and Google APIs. It installs PreToolUse hooks that run Python; some optional extensions need API keys. |
 | [sciwrite](https://github.com/Azeezakinyemi999/sciwrite) | Reviews scientific and engineering manuscripts for writing quality, following Kristin Sainani's Writing in the Sciences method. By Lorena A. Barba (text CC-BY-4.0, code BSD-3-Clause), listed here from a fork. |
 | [open-design](https://github.com/nexu-io/open-design) | OpenDesign by nexu-io (Apache-2.0): connects Claude Code over MCP to the local-first OpenDesign app (design skills, DESIGN.md systems, projects, files, previews). Needs the `od` daemon installed and on PATH; pinned to an upstream commit. |
 | [gradvault-content-production](plugins/gradvault-content-production/skills/gradvault-content-production/SKILL.md) | Coordinates TheGradVault educational content production from the creator's own material. It onboards a curriculum, ingests sources incrementally and maps them to topics, tracks coverage and gaps, builds approved, versioned master lessons with every claim traced to a source, and produces Word and PDF guides, worksheets and checklists, PowerPoint decks, assessments, multi-scene video storyboards and translations from them. Every finished video, picture and set of documents gets its title, thumbnail, description, tags and posts by itself. |
@@ -50,7 +50,7 @@ claude plugin install publishable-units@research-tools
 ```
 
 ```bash
-claude plugin install claude-seo@research-tools
+claude plugin install seo-analysis@research-tools
 ```
 
 ```bash

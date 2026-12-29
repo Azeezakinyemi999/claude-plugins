@@ -111,7 +111,7 @@
       ]
     },
     {
-      "name": "claude-seo",
+      "name": "seo-analysis",
       "source": {
         "source": "github",
         "repo": "Azeezakinyemi999/claude-seo"
@@ -195,5 +195,8 @@
         "pptx"
       ]
     }
-  ]
+  ],
+  "renames": {
+    "claude-seo": "seo-analysis"
+  }
 }
