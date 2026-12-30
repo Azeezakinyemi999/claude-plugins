@@ -295,6 +295,17 @@ def test_the_text_for_the_other_pages_has_each_page_once_and_the_clips():
     assert "a thread of 2" in text and "1. From 0:20 to 0:44 (24 seconds)" in text and "switch on the label for AI content" in text
 
 
+@pytest.mark.parametrize("kind,head", [("video", "ALT TEXT OF THE PICTURE FOR POSTS"), ("short", "ALT TEXT OF THE COVER"), ("picture", "ALT TEXT"),
+                                       ("downloads", "ALT TEXT OF THE PICTURE FOR THE DOCUMENTS")])
+def test_what_the_picture_shows_stands_once_above_the_posts(kind, head):
+    p = pack(kind)
+    p["posts"].pop("pinterest")                             # a pin repeats it, because it has a field of its own for it
+    text = (rules.page_text if kind == "downloads" else rules.posts_text)(p, settings(), about(kind))
+    shows = p["alt"][0] if kind == "picture" else p["picture"]["alt"]
+    assert re.search(rf"^{head} \([^\n]+\)\n{re.escape(shows)}\n\n\n", text, re.M), text
+    assert text.count(shows) == 1 and text.index("POSTS FOR: ") < text.index(shows) < text.index("YOUTUBE COMMUNITY")
+
+
 def test_the_text_for_a_page_with_documents():
     text = rules.page_text(pack("downloads"), settings(), about("downloads"))
     assert text.startswith("TITLE OF THE PAGE") and f"{SITE}/.../statement-of-purpose" in text

@@ -133,10 +133,9 @@ def _load(a, c):
 
 def _check(a, c):
     from .. import visibility as vis
-    from .. import visibility_rules as rules
 
     pack, it = _load(a, c)
-    errors, warnings = rules.check(pack, c.cfg, vis.facts(c.ws, c.cfg, it))
+    errors, warnings = vis.check(c.ws, c.cfg, pack, it)
     if a.json:
         emit({"item": it.key, "errors": errors, "warnings": warnings}, True)
         return 1 if errors else 0

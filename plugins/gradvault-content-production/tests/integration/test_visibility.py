@@ -279,6 +279,36 @@ def test_nothing_is_written_while_the_pack_has_mistakes_or_it_is_a_dry_run(ws):
     assert _tree(ws) == there and _states(ws)[it.key] == "due"
 
 
+def test_a_file_the_picture_is_drawn_from_has_to_be_there(ws):
+    _word(ws / "Ready to post" / "How to plan a statement.docx", "A statement of purpose answers three questions in four parts.")
+    w, cfg, p, it = _plan(ws, "How to plan a statement")
+    assert vis.check(w, cfg, p, it)[0] == []
+    p["picture"].update(object={"picture": "screens/page.png"}, person={"from": "clips/me.mp4", "at": 1})
+    jsonio.write_json(vis.pack_path(w, it), p)
+    there = _tree(ws)
+    for action in ("check", "build"):
+        r = run_gv("-w", ws, "visibility", action, it.key)
+        assert r.returncode == 1 and "Traceback" not in r.stderr and "OK" not in r.stdout
+        for missing in ("picture.object.picture: screens/page.png is not there", "picture.person.from: clips/me.mp4 is not there"):
+            assert missing in r.stdout + r.stderr, action
+    assert _tree(ws) == there and _states(ws)[it.key] == "due", "nothing was written"
+    p["picture"]["person"]["file"] = "me.png"                               # used instead of a clip, so the clip doesn't matter
+    assert [e.split(":")[0] for e in vis.check(w, cfg, p, it)[0]] == ["picture.object.picture", "picture.person.file"]
+    p["picture"]["words"] = "Blank page?"                                   # a pack of the wrong shape is an error too, and no crash
+    assert len(vis.check(w, cfg, p, it)[0]) == 1
+    p["picture"].update(words=["Blank", "*page?*"], person=False)
+    screen = _picture(ws / "screens" / "page.png")
+    jsonio.write_json(vis.pack_path(w, it), p)
+    assert run_gv("-w", ws, "visibility", "check", it.key, check=True).stdout.startswith("OK\n")
+    run_gv("-w", ws, "visibility", "build", it.key, check=True)
+    text = (ws / "Ready to post" / "How to plan a statement - page text and posts for the documents.txt").read_text()
+    assert "\nALT TEXT OF THE PICTURE FOR THE DOCUMENTS (" in text and p["picture"]["alt"] in text
+    # Its picture is made. Where the screen went afterwards is no fault of what is finished.
+    screen.unlink()
+    rows = json.loads(run_gv("-w", ws, "qa", "run", "--json").stdout)["automated"]["results"]
+    assert [r["status"] for r in rows if r["check"] == "visibility pack"] == ["pass"]
+
+
 def test_what_a_person_changed_or_put_there_is_never_replaced_without_a_copy(ws):
     d = ws / "Ready to post"
     picture = _picture(d / "CV before and after.png")

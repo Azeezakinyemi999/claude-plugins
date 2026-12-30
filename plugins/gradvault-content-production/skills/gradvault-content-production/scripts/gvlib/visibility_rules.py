@@ -60,6 +60,7 @@ EDGE = 0.15                                 # seconds: a clip may lose or catch 
 ALT_MOST, ALT_GOOD = 500, 250
 PAGE_TITLE, PAGE_TEXT = 60, 160
 PICTURE_WORDS = 5
+DRAWN = {"video": "picture for posts", "short": "cover", "downloads": "picture for the documents"}      # as its file is called
 
 LABELS = {"learn": "In this video, you will learn:", "chapters": "CHAPTERS", "resources": "RESOURCES",
           "next": "WATCH NEXT", "playlist": "The whole playlist"}
@@ -727,6 +728,8 @@ def posts_text(pack: Dict[str, Any], cfg: Dict[str, Any], facts: Facts) -> str:
         n = len(pack["alt"])
         blocks.append(_block("ALT TEXT (what the picture shows, for people who can't see it)",
                              "\n".join((f"{i}. " if n > 1 else "") + a for i, a in enumerate(pack["alt"], 1))))
+    else:
+        blocks.append(_block(f"ALT TEXT OF THE {DRAWN[pack['kind']].upper()} (what it shows, for people who can't see it)", pack["picture"]["alt"]))
     blocks += _post_blocks(pack, cfg)
     if pack.get("shorts"):
         rows = [f"{i}. From {s['from']} to {s['to']} ({at(s['to']) - at(s['from']):.0f} seconds)\n   Title: {s['title']}\n"

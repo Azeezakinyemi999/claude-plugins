@@ -709,6 +709,38 @@ def _cover(it: Item) -> Optional[Path]:
     return None
 
 
+# ---------------------------------------------------------------- the check
+
+def named(ws: Workspace, name: str) -> Path:
+    """A file that a pack or a plan names: its path begins at the workspace,
+    unless it is a whole one."""
+    return ws.root / Path(name).expanduser()
+
+
+def not_there(ws: Workspace, files: Dict[str, Optional[str]]) -> List[str]:
+    """An error for each file that is named but doesn't exist. `files`:
+    {where it is named: its path}."""
+    return [f"{where}: {name} is not there" for where, name in files.items() if name and not named(ws, name).is_file()]
+
+
+def drawn_from(picture: Dict[str, Any]) -> Dict[str, Optional[str]]:
+    """The files a picture is drawn from: what its object shows, and a
+    picture of the presenter or, without one, another clip of theirs."""
+    thing, who = picture.get("object") or {}, picture.get("person") or {}
+    return {"object.picture": thing.get("picture"), **({"person.file": who["file"]} if who.get("file") else {"person.from": who.get("from")})}
+
+
+def check(ws: Workspace, cfg: Dict[str, Any], pack: Dict[str, Any], it: Item) -> Tuple[List[str], List[str]]:
+    """(errors, warnings): the rules for a pack, and whether the files for
+    its picture are there."""
+    from .schemas import problems
+
+    errors, warnings = rules.check(pack, cfg, facts(ws, cfg, it))
+    if not problems("visibility", pack):                            # else nobody knows where to look
+        errors += not_there(ws, {f"picture.{k}": v for k, v in drawn_from(pack.get("picture") or {}).items()})
+    return errors, warnings
+
+
 # ---------------------------------------------------------------- building
 
 def outputs(ws: Workspace, cfg: Dict[str, Any], it: Item, pack: Dict[str, Any]) -> Dict[str, Path]:
@@ -754,7 +786,7 @@ def build(ws: Workspace, cfg: Dict[str, Any], pack: Dict[str, Any], it: Item, *,
     writes only what is not there yet."""
     from . import visual
 
-    errors, warnings = rules.check(pack, cfg, facts(ws, cfg, it))
+    errors, warnings = check(ws, cfg, pack, it)
     if errors:
         raise VisibilityError("the pack is not ready:\n  - " + "\n  - ".join(errors))
     out = outputs(ws, cfg, it, pack)

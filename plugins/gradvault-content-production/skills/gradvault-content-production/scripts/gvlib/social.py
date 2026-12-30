@@ -151,6 +151,18 @@ def _limits(cfg: Dict[str, Any], plan: Dict[str, Any]) -> Tuple[set, List[str]]:
     return exact, [u.rstrip("/") for u in (v["website"], v["channel"]) if u]
 
 
+def _files(plan: Dict[str, Any]) -> Dict[str, Optional[str]]:
+    """{where: path} of every file a plan names."""
+    def shown(thing: Optional[Dict[str, Any]]) -> Optional[str]:
+        return (thing or {}).get("picture")
+
+    own, sw = plan.get("thumbnail") or {}, plan["swipe"]
+    return {"thumbnail": own if isinstance(own, str) else shown(own.get("object")), **vis.drawn_from({"person": plan.get("person")}),
+            **{f"presenter {i}": p["clip"] for i, p in enumerate(plan.get("presenter", []), 1)},
+            **{f"clip {i}, cover": shown((c.get("cover") or {}).get("object")) for i, c in enumerate(plan["clips"], 1)},
+            "swipe, slide 1": shown(sw.get("object")), **{f"swipe, slide {i}": shown(s.get("object")) for i, s in enumerate(sw["slides"], 2)}}
+
+
 def check(ws: Workspace, cfg: Dict[str, Any], plan: Dict[str, Any], it: Item) -> Tuple[List[str], List[str]]:
     """(errors, warnings) for a plan. The pictures themselves are checked
     while they are drawn."""
@@ -179,6 +191,7 @@ def check(ws: Workspace, cfg: Dict[str, Any], plan: Dict[str, Any], it: Item) ->
     name("name", plan["name"])
     if plan.get("wait"):
         text("wait", plan["wait"])
+    out.errors += vis.not_there(ws, _files(plan))
     _clips(out, plan, facts, text, name)
     if isinstance(plan.get("thumbnail"), dict):
         for t in [" ".join(plan["thumbnail"]["words"]), *swipe_words(plan["thumbnail"].get("object"))]:
@@ -191,7 +204,6 @@ def check(ws: Workspace, cfg: Dict[str, Any], plan: Dict[str, Any], it: Item) ->
         for t in [s["head"], s.get("text", ""), *swipe.words_of(s.get("object"))]:
             text(f"swipe, slide {i}", t) if t else None
         out.no(s.get("object") or s.get("text"), f"swipe, slide {i}: a heading alone says too little; add a text or an object")
-        out.no(not (s.get("object") or {}).get("picture") or (ws.root / s["object"]["picture"]).is_file(), f"swipe, slide {i}: {(s.get('object') or {}).get('picture')} is not there")
         at = (s.get("object") or {}).get("still")
         out.no(at is None or at < facts.seconds, f"swipe, slide {i}: the video has no second {at}")
     for t in [" ".join(sw["end"]["words"]), sw["end"].get("ask", "")]:
@@ -333,7 +345,7 @@ def _clip(ws: Workspace, plan: Dict[str, Any], it: Item, c: Dict[str, Any]) -> u
                                   stay=rules.at(s["stay"]) if s.get("stay") else None,
                                   label=s.get("label", "")))
         start = end
-    who = [upright.Presenter(ws.layout.abs(p["clip"]), float(p.get("start", 0)), float(p.get("end", 1e9)), float(p.get("shift", 0))) for p in plan.get("presenter", [])]
+    who = [upright.Presenter(vis.named(ws, p["clip"]), float(p.get("start", 0)), float(p.get("end", 1e9)), float(p.get("shift", 0))) for p in plan.get("presenter", [])]
     return upright.Clip(it.files[0], a, z, c["words"], shots, vis._cues(it.captions), who, plan.get("style", "dark"))
 
 
@@ -675,7 +687,7 @@ def _sticker(q: Dict[str, Any]) -> str:
 
 def _thumbnail(ws: Workspace, cfg: Dict[str, Any], plan: Dict[str, Any], it: Item) -> Path:
     if plan.get("thumbnail"):
-        p = ws.root / plan["thumbnail"]
+        p = vis.named(ws, plan["thumbnail"])
         if not p.is_file():
             raise VisibilityError(f"thumbnail: {plan['thumbnail']} is not there")
         return p

@@ -67,7 +67,14 @@ def test_a_good_plan_has_no_errors_and_no_warnings(check):
     (lambda p: p.pop("question"), "a poll needs the plan's \"question\""),
     (lambda p: p["question"].update(answers=["The fit"]), "a poll needs two answers or more"),
     (lambda p: p["swipe"]["slides"][2].pop("text"), "a heading alone says too little"),
-    (lambda p: p["swipe"]["slides"][2].update(object={"picture": "screens/none.png", "shows": "a page"}), "screens/none.png is not there"),
+    (lambda p: p["swipe"]["slides"][2].update(object={"picture": "screens/none.png", "shows": "a page"}), "swipe, slide 4: screens/none.png is not there"),
+    (lambda p: p["swipe"].update(object={"picture": "screens/none.png", "shows": "a page"}), "swipe, slide 1: screens/none.png is not there"),
+    (lambda p: p["clips"][0]["cover"].update(object={"picture": "screens/none.png"}), "clip 1, cover: screens/none.png is not there"),
+    (lambda p: p.update(thumbnail="screens/none.png"), "thumbnail: screens/none.png is not there"),
+    (lambda p: p.update(thumbnail={"words": ["Blank", "*page?*"], "object": {"picture": "screens/none.png"}}), "thumbnail: screens/none.png is not there"),
+    (lambda p: p.update(person={"file": "screens/none.png"}), "person.file: screens/none.png is not there"),
+    (lambda p: p.update(person={"from": "clips/none.mp4", "at": 2}), "person.from: clips/none.mp4 is not there"),
+    (lambda p: p.update(presenter=[{"clip": "clips/none.mp4"}]), "presenter 1: clips/none.mp4 is not there"),
     (lambda p: p["swipe"]["slides"][2].update(object={"still": 400, "shows": "a page"}), "the video has no second 400"),
     (lambda p: p.update(language="fr"), "the item is in en, not fr"),
     (lambda p: p["swipe"].update(line="TODO: one sentence"), "swipe, slide 1: still to be written"),
@@ -77,6 +84,18 @@ def test_what_is_wrong_is_an_error_that_says_where(check, change, says):
     change(p)
     errors, _ = check(p)
     assert any(says in e for e in errors), errors
+
+
+def test_files_that_are_there_are_no_error(check, tmp_path):
+    shown = {"picture": "screens/page.png"}
+    p = sp.plan(thumbnail={"words": ["Blank", "*page?*"], "object": shown}, person={"file": "me.png", "from": "clips/not needed.mp4"}, presenter=[{"clip": "clips/me.mp4"}])
+    p["swipe"].update(object={**shown, "shows": "a page"})
+    p["swipe"]["slides"][2].update(object={**shown, "shows": "a page"})
+    p["clips"][0]["cover"].update(object=shown)
+    for f in ("screens/page.png", "me.png", "clips/me.mp4"):
+        (tmp_path / f).parent.mkdir(exist_ok=True)
+        (tmp_path / f).write_bytes(b"")
+    assert check(p) == ([], [])
 
 
 @pytest.mark.parametrize("clip, says", [

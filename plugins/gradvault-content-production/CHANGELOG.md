@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased (2026-12-25 to 2026-12-28)
+## Unreleased (2026-12-25 to 2026-12-29)
 
 - **Folders to post from.** Name your pages in `[visibility.social.pages]`,
   and every finished wide video gets a folder on each of them, with one
@@ -21,6 +21,12 @@
   now has the clear name in the folders too. The folders are due again when a
   page is added or its folder is renamed, and when the pack gets another
   picture or title. Every text in them can be read by whoever gets a copy.
+- Corrected: `visibility check` and `social check` said OK when a file that a
+  picture or a clip is made from wasn't there, and only `build` noticed. They
+  name it now. And what a pack's picture shows (`picture.alt`) was checked but
+  never written down, so nobody could paste it. It stands above the posts in
+  the text file now, for documents and for videos. Both came up while the
+  document sets of 19 lessons got their packs.
 - New in the visibility skill: what each page asks for when content was made
   with AI (`references/accounts.md`), with the sources.
 - Corrected while the first 26 videos were made: a clip that began with a

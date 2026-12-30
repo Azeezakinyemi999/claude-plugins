@@ -73,6 +73,8 @@ Older videos get them when the user asks.
 | `thumbnail` | only when no thumbnail lies beside the video: a picture, or words and an object to draw one |
 | `numbers` | figures that nobody says but that are right, such as a count you made. Each one is a claim you answer for |
 
+Every file a plan names has to be there. Its path begins at the workspace.
+
 ## Clips
 
 One idea in 15 to 45 seconds that needs nothing from before. It begins with

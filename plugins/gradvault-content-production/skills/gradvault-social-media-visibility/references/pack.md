@@ -100,7 +100,7 @@ Short's cover (1080 × 1920).
 | `style` | `dark` (the brand's colour) or `light` (the paper colour). Change between them, so a row of videos doesn't look like one video |
 | `object` | one thing, chosen from the list below |
 | `person` | `{"at": 12.4}`, the second in the presenter's clip; `false` for none |
-| `alt` | what the picture shows, in one or two sentences, for people who can't see it. Not "image of" |
+| `alt` | what the picture shows, in one or two sentences, for people who can't see it. Not "image of". It stands above the posts in the text file, to paste with the picture |
 
 | `object` | Draws | Good for |
 |---|---|---|
@@ -166,7 +166,7 @@ solves, and lead to the page.
 | `with` | what goes with it: `clip 1`, `the picture for posts`, `a poll with these four answers` |
 | `title` | Pinterest and Reddit only |
 | `where` | the board (Pinterest) or the community (Reddit) |
-| `alt` | for a picture that isn't the pack's own |
+| `alt` | only for a picture that isn't the pack's own; what that one shows already stands above the posts |
 
 Several posts for X are one thread. Anywhere else, several posts are for
 different days. What each page needs is in
@@ -184,8 +184,9 @@ report, and never call them reviewed yourself.
 ## What the check can't see
 
 The check finds missing parts, texts that are too long, times that don't
-match the captions, private details, begging, the same post twice, and
-numbers nobody says in the item. It can't tell whether
+match the captions, private details, begging, the same post twice, numbers
+nobody says in the item, and a file for the picture that isn't there. It
+can't tell whether
 
 - a claim, a name or a quote is right: compare it with the captions;
 - the title promises more than the item gives;
